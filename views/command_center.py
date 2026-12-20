@@ -47,9 +47,9 @@ ol.dg-steps b{color:#EDEDED}
 
 # ---------- Storm alert (sits on top of the map) ----------
 LINE_LABEL = {  # outline + label color on a dark card (each label color is 4.5:1 or better on #1A1A1D)
-    "storm": ("#A78BFA", "STORM ALERT"),
+    "storm": ("#A78BFA", "STORM LIKELY"),
     "watch": ("#FB923C", "RAIN WATCH"),
-    "clear": ("#4ADE80", "ALL CLEAR"),
+    "clear": ("#4ADE80", "NO STORM FORECAST"),
     "unknown": ("#A1A1AA", "FORECAST"),
     "loading": ("#A1A1AA", "FORECAST"),
 }
@@ -67,12 +67,12 @@ def storm_alert():
               else f"{unchecked} Urgent drains not yet checked.")
     st.markdown(f"""<div role="status" style="background:#1A1A1D;color:#FFFFFF;border:2px solid {line};border-radius:12px;padding:12px 16px;margin:0 0 10px">
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px">
-    <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:{line}">{label} · SAN FRANCISCO</span>
+    <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:{line}">{label}</span>
     <span class="dg-alert-head" style="font-size:21px;font-weight:600">{storm['headline']}</span>
     <span style="font-size:15px;font-weight:600">{action}</span>
   </div>
   <details style="margin-top:4px;font-size:13px;color:#A1A1AA"><summary style="cursor:pointer">Forecast details</summary>
-  {storm['detail']}<br>Source: National Weather Service forecast, updated every 30 min.</details>
+  {storm['detail']}<br>DrainGuard's summary of the National Weather Service forecast, updated every 30 min. This is not an official alert.</details>
 </div>""", unsafe_allow_html=True)
 
 

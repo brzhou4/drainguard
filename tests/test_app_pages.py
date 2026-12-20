@@ -85,3 +85,22 @@ def test_evidence_compares_with_the_city_flood_zone():
     at = open_page(PAGES[2])
     assert any("City flood zone" in c for c in at.dataframe[0].value.columns)
     assert "100-Year Storm Flood Risk Zone" in text_of(at)
+
+DISCLAIMER = ("DrainGuard is an independent student project using San Francisco open data. It is not affiliated with or "
+              "endorsed by the City and County of San Francisco or SFPUC. Report flooding or clogged drains to SF 311.")
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_page_says_it_is_unofficial(page):
+    assert DISCLAIMER in text_of(open_page(page))
+
+
+def test_the_disclaimer_shows_even_when_data_is_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(data, "PROCESSED", tmp_path / "empty")
+    assert DISCLAIMER in text_of(open_page(PAGES[0]))
+
+
+def test_the_forecast_box_does_not_read_like_an_official_alert():
+    text = text_of(open_page(PAGES[0]))
+    assert "· SAN FRANCISCO" not in text and "ALL CLEAR" not in text
+    assert "not an official alert" in text

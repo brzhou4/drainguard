@@ -2,6 +2,8 @@
 
 **Which San Francisco storm drains to check first before the next storm, ranked from past 311 flood reports.**
 
+DrainGuard is an independent student project using San Francisco open data. It is not affiliated with or endorsed by the City and County of San Francisco or SFPUC. Report flooding or clogged drains to SF 311.
+
 Built at Acalanes Data Fest (Nov 21, 2026, BRIDGEGOOD, Oakland).
 
 ## The problem

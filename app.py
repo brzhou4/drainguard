@@ -40,4 +40,7 @@ if problem:
 else:
     page.run()
 
+st.divider()
+st.caption("DrainGuard is an independent student project using San Francisco open data. It is not affiliated with or "
+           "endorsed by the City and County of San Francisco or SFPUC. Report flooding or clogged drains to SF 311.")
 st.caption(last_updated_text())
