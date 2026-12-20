@@ -153,6 +153,8 @@ STRINGS = {
     "btn_clear": {"en": "Clear", "es": "Despejada", "zh": "通畅"},
     # Simple volunteer page: closest drain + 311 link
     "closest_title": {"en": "Closest drain to check", "es": "La coladera más cercana para revisar", "zh": "离您最近、需要检查的排水口"},
+    "map_text": {"en": "This box is the text version of the map below.", "es": "Este cuadro es la versión en texto del mapa de abajo.",
+                 "zh": "以上是下方地图的文字版。"},
     "walk_there": {"en": "Walk there (Google Maps)", "es": "Caminar hasta allí (Google Maps)", "zh": "步行前往（Google 地图）"},
     "where_help_short": {"en": "Share your location, type an address or cross streets, or tap the map to see the closest drain.",
                          "es": "Comparta su ubicación, escriba una dirección o un cruce de calles, o toque el mapa para ver la coladera más cercana.",

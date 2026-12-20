@@ -89,9 +89,10 @@ if spot:
 if closest is not None:
     st.subheader(T("closest_title"))
     tier = T(f"tier_{closest['tier']}")
-    st.markdown(f"**{tier.upper()} · #{int(closest['rank'])}** · "
+    st.markdown(f"**{tier.upper()} · #{int(closest['rank'])}** · {closest['neighborhood']} · "
                 + T("card_dist", m=int(closest["distance_m"]), mins=int(closest["walk_min"])))
     st.caption(closest["reason"])
+    st.caption(T("map_text"))
     # Adult check: no walking directions until the volunteer says they are an adult or will bring one.
     age = st.radio(T("age_q"), ["age_adult", "age_minor"], index=None, format_func=T, key="age")
     if age == "age_minor":
@@ -132,6 +133,6 @@ st.write(T("sewer_form_intro"))
 st.markdown(T("sewer_form_tips"))
 # The city form has a see-through background; give it white so its dark text stays readable on the dark theme.
 st.markdown(f'<style>iframe[src="{SFPUC_SEWER_FORM_URL}"]{{background:#FFFFFF;border-radius:12px}}</style>', unsafe_allow_html=True)
-st.iframe(SFPUC_SEWER_FORM_URL, height=900)
+st.iframe(SFPUC_SEWER_FORM_URL, height=900, alt=T("sewer_form_title"))
 st.link_button(T("sewer_form_open"), SFPUC_SEWER_FORM_URL, icon=":material/open_in_new:", use_container_width=True)
 st.caption(T("report_311_help"))

@@ -4,7 +4,7 @@ from streamlit_folium import st_folium
 
 from src.build_data import RefreshBusy, refresh
 from src.data import (DONE_STATUSES, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days, drains_with_status,
-                      last_updated_text, load_results, load_volunteers, log_status, neighborhoods_geojson,
+                      last_updated_text, load_results, load_table, load_volunteers, log_status, neighborhoods_geojson,
                       round_start, visible_on_maps)
 from src.results import COVERAGE_MEANING, HIT_MEANING
 from src.store import backend
@@ -16,10 +16,10 @@ drains = drains_with_status()
 # Map-first layout (inspired by electionmapsf.com): city-wide numbers on the left, the map in the middle with
 # the storm alert on top of it, and the drain list on the right.
 st.markdown("""<style>
-.block-container{padding-top:3.2rem;max-width:100%}
+.block-container{padding:3.2rem clamp(1rem,2.5vw,3rem) 2rem;max-width:100%}
 [data-testid] [data-testid="stMarkdownContainer"] .dg-panel-title,
 [data-testid] [data-testid="stMarkdownContainer"] .dg-alert-head{font-family:'Roboto Slab',serif!important}
-[data-testid] [data-testid="stMarkdownContainer"] .dg-brand{font-size:28px!important;font-weight:700!important;margin-bottom:2px!important}
+[data-testid] [data-testid="stMarkdownContainer"] .dg-brand{font-size:24px!important;overflow-wrap:normal!important;font-weight:700!important;margin-bottom:2px!important}
 .dg-panel-title{font-weight:600;font-size:22px;margin:0 0 2px}
 .dg-big{font-size:40px!important;font-weight:600;line-height:1.1!important;margin:2px 0 8px!important}
 .dg-label{font-size:14px!important;font-weight:600;margin:14px 0 0!important;color:#EDEDED}
@@ -85,7 +85,7 @@ stats_col, center_col, list_col = st.columns([1.0, 2.75, 1.3], gap="medium")
 
 # ---------- Right: filters + urgency list (like the race list) ----------
 with list_col:
-    st.markdown('<p class="dg-panel-title">Drains to check</p>', unsafe_allow_html=True)
+    st.markdown('<p class="dg-panel-title" role="heading" aria-level="2">Drains to check</p>', unsafe_allow_html=True)
     st.markdown('<p class="dg-muted">Ranked to cover the most past flood spots</p>', unsafe_allow_html=True)
     tier_pick = st.pills("Tier", TIERS, selection_mode="multi", default=["Urgent", "High"], key="f_tier")
     hoods = ["All neighborhoods"] + sorted(drains["neighborhood"].dropna().unique())
@@ -102,7 +102,7 @@ with list_col:
     if view.empty:
         st.write("No drains match these filters. Turn a filter back on to see more.")
     else:
-        st.caption(f"{len(view)} drains · click one to zoom the map")
+        st.caption(f"{len(view)} drains. This list is the text version of the map. Select a row to zoom in and see its location.")
         event = st.dataframe(
             view[["rank", "tier", "neighborhood", "status"]],
             hide_index=True, use_container_width=True, height=420,
@@ -122,7 +122,8 @@ with list_col:
     if selected is not None:
         with st.container(border=True):
             st.markdown(f"**#{int(selected['rank'])} {selected['tier'].upper()} · {selected['neighborhood']}**  \n"
-                        f"`{selected['asset_id']}` · Status: **{selected['status']}**")
+                        f"`{selected['asset_id']}` · Status: **{selected['status']}**  \n"
+                        f"Location: {selected['lat']:.5f}, {selected['lon']:.5f}")
             st.write(selected["reason"])
             st.link_button("Open in Maps", f"https://www.google.com/maps?q={selected['lat']},{selected['lon']}",
                            icon=":material/directions:", use_container_width=True)
@@ -150,7 +151,7 @@ with center_col:
         show_hoods = st.toggle("Neighborhoods", value=True, help="Neighborhood names and outlines; hover to highlight an area")
         show_all = st.toggle("Other drains", value=False, help="Show every other mapped drain (not ranked) as small gray dots")
         show_heat = st.toggle("Risk heatmap", value=False)
-        show_nov18 = st.toggle("Nov 18 reports", value=False)
+        show_nov18 = st.toggle("Nov 18-19 reports", value=False, help="311 flood and clogged-drain reports from both days")
     show_zone = False  # SFPUC 100-year flood zone layer: not wired up yet
     if selected is not None:
         center, zoom, focus = (selected["lat"], selected["lon"]), 17, selected["asset_id"]
@@ -163,6 +164,11 @@ with center_col:
                         all_drains=all_drains() if show_all else None, basemap=basemap,
                         hoods=neighborhoods_geojson() if show_hoods else None, height="680px"),
               key="main-map", height=690, use_container_width=True, returned_objects=[])
+    if show_nov18:
+        with st.expander("Nov 18-19 reports by neighborhood (text version)"):
+            counts = load_table("nov18_incidents.csv")["neighborhood"].value_counts()
+            st.dataframe(counts.rename_axis("Neighborhood").reset_index(name="Incidents"), hide_index=True,
+                         use_container_width=True)
     if selected is not None:
         st.caption(f"Zoomed to drain #{int(selected['rank'])} ({selected['neighborhood']}). "
                    "Deselect the row to see the whole city.")
@@ -170,7 +176,7 @@ with center_col:
 # ---------- Left: what DrainGuard is (intro), then the live numbers ----------
 with stats_col:
     n_drains = f"{summary['drains']:,}"
-    st.markdown(f"""<p class="dg-panel-title dg-brand">DrainGuard</p>
+    st.markdown(f"""<p class="dg-panel-title dg-brand" role="heading" aria-level="1">DrainGuard</p>
 <p class="dg-lede">Before a storm, DrainGuard shows San Francisco which storm drains to check first.</p>
 <p class="dg-muted">The city has {n_drains} storm drains and crews can only check a few before the rain.
 We pick the {len(drains)} that together sit closest to the most past flooding, using years of 311 reports and the city's drain map.</p>
@@ -195,7 +201,7 @@ Most reports are far from any 25 drains, so coverage stays low. Results for seve
     st.markdown(f"""<div class="dg-now">
 <p class="dg-label" style="margin-top:0!important">Right now</p>
 <div class="dg-row"><span>Urgent drains checked</span><b>{checked_urgent} of {len(urgent)}</b></div>
-<div class="dg-bar" role="progressbar" aria-valuenow="{pct * 100:.0f}" aria-valuemin="0" aria-valuemax="100"><span style="width:{pct * 100:.1f}%"></span></div>
+<div class="dg-bar" role="progressbar" aria-label="Urgent drains checked" aria-valuenow="{pct * 100:.0f}" aria-valuemin="0" aria-valuemax="100"><span style="width:{pct * 100:.1f}%"></span></div>
 <div class="dg-row"><span>All drains checked</span><b>{int(drains["status"].isin(DONE_STATUSES).sum())} of {len(drains)}</b></div>
 <div class="dg-row"><span>Volunteers</span><b>{len(load_volunteers())}</b></div>
 </div>""", unsafe_allow_html=True)

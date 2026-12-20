@@ -139,9 +139,9 @@ def flood_map(scenario, basemap="Dark", show_hotspots=True, show_overwhelmed=Tru
                 depth_in = float(r.max_depth_m) * 1000 / MM_PER_IN
             acres = float(getattr(r, "area_acres", 0.0) or 0.0)
             hood = getattr(r, "neighborhood", "") or "San Francisco"
-            tip = (f'<div style="opacity:.7;font-size:12px">{hood}</div>'
+            tip = (f'<div style="opacity:.75;font-size:12px">{hood}</div>'
                    f'<div style="font-size:14px">Up to <b>{depth_in:.0f} in</b> of water</div>'
-                   f'<div style="opacity:.6;font-size:12px">About {acres:.1f} acres ponded</div>')
+                   f'<div style="opacity:.75;font-size:12px">About {acres:.1f} acres ponded</div>')
             folium.CircleMarker((float(r.lat), float(r.lon)), radius=7 + min(8.0, acres ** 0.5 * 1.5),
                                 color="#FFFFFF", weight=2, fill=True, fill_color="#7DD3FC" if dark else "#0B2A5E", fill_opacity=0.85,
                                 tooltip=folium.Tooltip(tip, style=TIP_CSS, sticky=True)).add_to(fg)

@@ -13,6 +13,7 @@ import time
 from datetime import datetime
 
 import pandas as pd
+from scipy.spatial import cKDTree
 
 from src import backtest, live, zone
 from src.data import PROCESSED, ROOT, TZ
@@ -80,9 +81,13 @@ def write_outputs(reports, inlets, flood_zone, downloaded, out_dir=PROCESSED):
             "reports_downloaded": len(reports), "drains": len(inlets), "drains_in_flood_zone": int(in_zone.sum())}
     info = {"headline": headline(info), **info}
 
+    shown = inc[inc["date"].between(live.TEST_START, live.TEST_END, inclusive="left")]  # map layer
+    _, nearest = cKDTree(live.to_xy(inlets["lat"], inlets["lon"])).query(live.to_xy(shown["lat"], shown["lon"]))
+    shown = shown[["lat", "lon"]].assign(neighborhood=inlets["neighborhood"].to_numpy()[nearest])  # nearest drain's
+
     frames = {"drain_scores.csv": ranked, "all_drains.csv": inlets[["asset_id", "lat", "lon"]].round(6),
               "flood_risk_cells.csv": live.flood_risk_cells(reports, inlets, ranked),
-              "nov18_incidents.csv": inc.loc[inc["date"].between(live.TEST_START, live.TEST_END, inclusive="left"), ["lat", "lon"]],
+              "nov18_incidents.csv": shown,
               "backtest.csv": tests, "results_table.csv": results_table(nov18)}
     out_dir.mkdir(parents=True, exist_ok=True)
     texts = {name: df.to_csv(index=False) for name, df in frames.items()}
