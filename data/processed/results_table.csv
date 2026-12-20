@@ -1,4 +1,4 @@
-Top drains checked,DrainGuard hit rate,DrainGuard coverage,Random drains hit rate,Random drains coverage,Most past reports hit rate,Most past reports coverage,"City flood zone, most past reports hit rate","City flood zone, most past reports coverage","City flood zone, random drains hit rate","City flood zone, random drains coverage"
+Top drains checked,DrainGuard hit rate,DrainGuard coverage,Random drains hit rate,Random drains coverage,Most past reports hit rate,Most past reports coverage,"City flood zone, ranked hit rate","City flood zone, ranked coverage","City flood zone, random hit rate","City flood zone, random coverage"
 25,76.0%,6.7%,21.8%,1.1%,44.0%,1.6%,96.0%,2.4%,56.7%,3.8%
 50,72.0%,9.7%,21.8%,2.2%,64.0%,2.4%,90.0%,3.5%,56.6%,6.7%
 100,62.0%,16.6%,21.5%,4.4%,71.0%,4.3%,84.0%,4.5%,56.6%,10.6%
