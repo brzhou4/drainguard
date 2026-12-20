@@ -12,7 +12,9 @@ On Nov 18, 2026, record rain flooded the Mission District and other parts of San
 
 ## The question
 
-Using only data from before Nov 18, could we have picked the storm drains to check that sat closest to that day's flooding, and did we beat random picks and the city's official 100-Year Storm Flood Risk Map?
+Using only data from before a storm, could we have picked the storm drains to check that sat closest to that day's flooding? Did we beat random picks and the city's official 100-Year Storm Flood Risk Map?
+
+**Short answer:** DrainGuard beat random drains on both measures in all seven storms we tested. Against the city's flood map it reached more of the flooding every time, but a simpler method often had a better hit rate. See [Results](#results).
 
 ## Data (all public)
 
@@ -37,6 +39,47 @@ Note: the 311 flood label changed in June 2024 (`Sewer Issues` / `Flooding` → 
 4. Score the picks on past storms against random drains, the drains with the most past reports, and SFPUC's 100-year flood zone.
 
 This is a ranking from past reports, not a trained prediction model. It does not use rain, elevation, pipes or drain condition.
+
+## Results
+
+Each cell is **hit rate / coverage** for 25 drains.
+
+- **Hit rate:** the share of the 25 drains that had a flood or clogged-drain report within 100 m that day.
+- **Coverage:** the share of all that day's incidents that were within 100 m of one of the 25 drains.
+
+| Storm | Incidents | DrainGuard | Random drains | Most past reports | City flood zone, ranked by past reports | City flood zone, random drains |
+| --- | --- | --- | --- | --- | --- | --- |
+| Dec 11, 2014 | 247 | 24% / 2.8% | 9% / 1.0% | 100% / 1.2% | 100% / 0.8% | 20% / 2.0% |
+| Jan 17, 2019 | 287 | 36% / 3.8% | 9% / 1.0% | 52% / 1.4% | 0% / 0.0% | 11% / 1.2% |
+| Dec 7, 2019 | 355 | 64% / 7.6% | 11% / 0.9% | 48% / 0.6% | 0% / 0.0% | 12% / 1.1% |
+| Oct 24, 2021 | 328 | 60% / 6.1% | 9% / 0.9% | 92% / 1.8% | 80% / 0.6% | 19% / 1.6% |
+| Dec 31, 2022 | 288 | 56% / 7.3% | 10% / 1.2% | 80% / 3.8% | 92% / 2.8% | 36% / 6.2% |
+| Nov 22, 2024 | 346 | 64% / 7.8% | 12% / 1.1% | 100% / 3.2% | 96% / 2.3% | 32% / 3.6% |
+| Nov 18, 2026 | 751 | 76% / 6.7% | 22% / 1.1% | 44% / 1.6% | 96% / 2.4% | 57% / 3.8% |
+| **Average** | | **54% / 6.0%** | **12% / 1.0%** | **74% / 1.9%** | **66% / 1.3%** | **27% / 2.8%** |
+
+The storms are the six biggest days before Nov 18, 2026 by 311 report count, plus Nov 18. All values, including 50, 100 and 250 drains, are in `data/processed/backtest.csv`.
+
+What this shows:
+
+- DrainGuard's coverage was the highest of every method in all seven storms, but 25 drains still reach only about 3% to 8% of incidents.
+- Two simpler methods often had a better hit rate. Ranking all drains by past reports beat DrainGuard in five of seven storms, and ranking only the flood zone's drains also won five of seven (not the same five), including Nov 18, 2026: 96% against 76%. Those methods pick many drains on the same few corners, so one flooded corner counts as many hits.
+- DrainGuard's worst storm was Dec 11, 2014: 24% hit rate and 2.8% coverage.
+
+**About the flood-map baseline.** The city's map marks an area but does not rank drains. The main comparison ranks the zone's drains by past reports, so it gets the same history DrainGuard uses. Random drains inside the zone show what the map does alone. Only drains strictly inside the zone count (1,187 of 23,900). The map is from July 2022, so it has hindsight for the earlier storms.
+
+## Rebuild the data and run the backtest
+
+The app reads only the files in `data/processed/`. It downloads no drain or 311 data when it starts.
+
+```bash
+python -m src.build_data                  # download fresh data and rebuild every file (about 10 s)
+python -m src.build_data --offline        # rebuild from the last download, saved in data/raw/
+python -m src.backtest                    # print the backtest for every storm
+python -m src.backtest --date 2023-01-10  # test any storm day
+```
+
+Commit the new files in `data/processed/` to update the deployed app. The **Refresh data** button on the Command Center does the same rebuild on the server, at most once an hour, but the result is lost when the app restarts. City staff can edit 311 records, so a later download may change the numbers slightly.
 
 ## App
 
@@ -91,16 +134,18 @@ Alerts go through [ntfy.sh](https://ntfy.sh). **Anyone who knows a topic's name 
 
 No page sends alerts. Send one by hand with `python -m src.alerts "Title" "Message"`.
 
-### Files the analysis should write to `data/processed/`
+### Files `python -m src.build_data` writes to `data/processed/`
 
 | File | Used by |
 | --- | --- |
-| `drain_scores.csv` (asset_id, lat, lon, neighborhood, risk, rank, tier, reason) | all pages |
-| `results_table.csv` (method × K recall) | Evidence |
-| `results.json` (`{"headline": "62%"}`) | Command Center KPI |
-| `nov18_incidents.csv` (lat, lon) | map toggle |
-| `flood_zone.geojson` | map toggle |
-| `checks.md`, `limits.md` | Evidence |
+| `drain_scores.csv` (the 250 ranked drains) | Command Center, Volunteer |
+| `all_drains.csv` | Command Center map |
+| `flood_risk_cells.csv` | not shown in the app yet |
+| `nov18_incidents.csv` (Nov 18-19) | Command Center map, Flood Calculator check |
+| `flood_zone.geojson` | flood-map baseline, Flood Calculator check |
+| `backtest.csv` (every storm and K) | Evidence |
+| `results_table.csv` (Nov 18, 2026 only, as percentages) | reading by hand |
+| `results.json` (headline numbers and the "last updated" date) | all pages |
 
 ## Repo layout
 
@@ -113,12 +158,18 @@ tests/                 # pytest tests (python -m pytest -q)
 notebooks/             # analysis notebook
 data/raw/              # downloaded datasets (not committed if large)
 data/processed/        # drain_scores.csv etc. built by python -m src.build_data
-docs/                  # build plan + app plan, flood_calculator.md
+docs/                  # build plan + app plan, flood_calculator.md, accessibility.md
 ```
 
 ## Limits
 
-311 reports are resident reports, not measured floods. The inlet map is incomplete and has no clog or pipe data. The model was tested on one storm. Predictions mean "likely to need checking," not "will clog."
+- 311 reports come from residents. They are not measured floods, and some neighborhoods report more than others.
+- A hit means a report within 100 m. It does not show that the drain was clogged, or that checking it would have prevented flooding.
+- Since June 2024, 311 has a separate clogged-drain category, and we count it as a report. Earlier years have flooding reports only, so counts before and after are not fully comparable.
+- Seven storms is a small sample, and we use today's drain map for all of them.
+- The drain map is incomplete and has no clog or pipe data.
+- The ranking uses past reports only, so it misses new problem spots.
+- The list in the app uses reports from before Nov 18, 2026, the same picks that were tested. It has not learned from the Nov 18 storm yet.
 
 Flood calculator limits:
 - It is a 30 m surface model, not SFPUC's sewer model. The pipe network is not public, so each drain's intake is an estimate by inlet type and the pipes are assumed to carry SFPUC's 5-year, 3-hour design storm (1.24 in, about 10.5 mm/h).
