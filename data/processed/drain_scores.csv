@@ -1,251 +1,251 @@
 asset_id,drain_type,neighborhood,lon,lat,rank,tier,past_incidents,storm_days,new_coverage,risk,reason,is_fake
-N-47000,Catch Basin Drain,Western Addition,-122.422368631,37.781680097,1,Urgent,89,63,89,1.0,Flooding reported within 100 m on 63 past storm days (89 incidents).,False
-N-54721,Catch Basin Drain,Japantown,-122.433754381,37.784473474,2,Urgent,65,48,65,0.73,Flooding reported within 100 m on 48 past storm days (65 incidents).,False
-N-423181,Catch Basin Drain,Mission Bay,-122.400262852,37.77526835,3,Urgent,57,41,57,0.64,Flooding reported within 100 m on 41 past storm days (57 incidents).,False
-N-46359,Catch Basin Drain,Western Addition,-122.439419647,37.782368422,4,Urgent,56,39,56,0.629,Flooding reported within 100 m on 39 past storm days (56 incidents).,False
-N-60229,Catch Basin Drain,South of Market,-122.40267337,37.779199484,5,Urgent,49,35,49,0.551,Flooding reported within 100 m on 35 past storm days (49 incidents).,False
-N-349890,Catch Basin Drain,Western Addition,-122.423276306,37.781183438,6,Urgent,71,46,43,0.483,Flooding reported within 100 m on 46 past storm days (71 incidents).,False
-N-47417,Catch Basin Drain,Mission Bay,-122.394320864,37.776388328,7,Urgent,43,26,43,0.483,Flooding reported within 100 m on 26 past storm days (43 incidents).,False
-N-58456,Catch Basin Drain,Lone Mountain/USF,-122.45403531,37.772055923,8,Urgent,43,27,43,0.483,Flooding reported within 100 m on 27 past storm days (43 incidents).,False
-N-63502,Catch Basin Drain,Pacific Heights,-122.433369096,37.786963487,9,Urgent,43,39,43,0.483,Flooding reported within 100 m on 39 past storm days (43 incidents).,False
-N-55478,Catch Basin Drain,Pacific Heights,-122.442184479,37.787754217,10,Urgent,42,31,42,0.472,Flooding reported within 100 m on 31 past storm days (42 incidents).,False
-N-384301,Catch Basin Drain,Hayes Valley,-122.435743683,37.774236717,11,Urgent,41,38,41,0.461,Flooding reported within 100 m on 38 past storm days (41 incidents).,False
-N-42386,Catch Basin Drain,Inner Richmond,-122.471986844,37.784567665,12,Urgent,39,30,39,0.438,Flooding reported within 100 m on 30 past storm days (39 incidents).,False
-N-54017,Catch Basin Drain,Tenderloin,-122.418923524,37.775574407,13,Urgent,39,32,39,0.438,Flooding reported within 100 m on 32 past storm days (39 incidents).,False
-N-317060,Catch Basin Drain,Castro/Upper Market,-122.428381359,37.767815165,14,Urgent,37,25,37,0.416,Flooding reported within 100 m on 25 past storm days (37 incidents).,False
-N-349961,Catch Basin Drain,South of Market,-122.404144414,37.777449667,15,Urgent,37,27,37,0.416,Flooding reported within 100 m on 27 past storm days (37 incidents).,False
-N-318489,Catch Basin Drain,Pacific Heights,-122.425489701,37.788482961,16,Urgent,35,28,35,0.393,Flooding reported within 100 m on 28 past storm days (35 incidents).,False
-N-339408,Catch Basin Drain,Pacific Heights,-122.423681224,37.795629882,17,Urgent,35,27,35,0.393,Flooding reported within 100 m on 27 past storm days (35 incidents).,False
-N-43625,Catch Basin Drain,Marina,-122.425363171,37.797488641,18,Urgent,35,26,35,0.393,Flooding reported within 100 m on 26 past storm days (35 incidents).,False
-N-54448,Catch Basin Drain,Hayes Valley,-122.421803017,37.778877383,19,Urgent,35,28,35,0.393,Flooding reported within 100 m on 28 past storm days (35 incidents).,False
-N-65174,Storm Water Inlet Drain,Bayview Hunters Point,-122.396509252,37.746470626,20,Urgent,35,25,35,0.393,Flooding reported within 100 m on 25 past storm days (35 incidents).,False
-N-70792,Catch Basin Drain,South of Market,-122.41052323,37.778663476,21,Urgent,35,27,35,0.393,Flooding reported within 100 m on 27 past storm days (35 incidents).,False
-N-296832,Catch Basin Drain,Pacific Heights,-122.435765862,37.790454759,22,Urgent,34,25,34,0.382,Flooding reported within 100 m on 25 past storm days (34 incidents).,False
-N-319240,Catch Basin Drain,Hayes Valley,-122.422942184,37.777059904,23,Urgent,34,24,34,0.382,Flooding reported within 100 m on 24 past storm days (34 incidents).,False
-N-416701,Catch Basin Drain,Bernal Heights,-122.4092054,37.736168675,24,Urgent,34,29,34,0.382,Flooding reported within 100 m on 29 past storm days (34 incidents).,False
-N-53719,Catch Basin Drain,Western Addition,-122.424068206,37.79006064,25,Urgent,34,26,34,0.382,Flooding reported within 100 m on 26 past storm days (34 incidents).,False
-N-68738,Catch Basin Drain,Bayview Hunters Point,-122.387300582,37.748602018,26,High,34,28,34,0.382,Flooding reported within 100 m on 28 past storm days (34 incidents).,False
-N-349940,Catch Basin Drain,Mission Bay,-122.399233878,37.77387897,27,High,38,22,33,0.371,Flooding reported within 100 m on 22 past storm days (38 incidents).,False
-N-44965,Catch Basin Drain,Noe Valley,-122.436153853,37.750425881,28,High,32,27,32,0.36,Flooding reported within 100 m on 27 past storm days (32 incidents).,False
-N-47454,Catch Basin Drain,Bayview Hunters Point,-122.385981634,37.739575195,29,High,32,23,32,0.36,Flooding reported within 100 m on 23 past storm days (32 incidents).,False
-N-55285,Catch Basin Drain,Castro/Upper Market,-122.426690946,37.766205522,30,High,31,18,31,0.348,Flooding reported within 100 m on 18 past storm days (31 incidents).,False
-N-55326,Catch Basin Drain,Western Addition,-122.423151098,37.785548049,31,High,31,22,31,0.348,Flooding reported within 100 m on 22 past storm days (31 incidents).,False
-N-59548,Catch Basin Drain,Hayes Valley,-122.421410308,37.773710325,32,High,30,19,30,0.337,Flooding reported within 100 m on 19 past storm days (30 incidents).,False
-N-62223,Catch Basin Drain,Pacific Heights,-122.44180309,37.785886361,33,High,30,24,30,0.337,Flooding reported within 100 m on 24 past storm days (30 incidents).,False
-N-349898,Catch Basin Drain,Hayes Valley,-122.423087396,37.779295235,34,High,30,22,29,0.326,Flooding reported within 100 m on 22 past storm days (30 incidents).,False
-N-43983,Catch Basin Drain,Japantown,-122.439827275,37.784383788,35,High,29,26,29,0.326,Flooding reported within 100 m on 26 past storm days (29 incidents).,False
-N-47351,Catch Basin Drain,Marina,-122.447529851,37.800800702,36,High,29,25,29,0.326,Flooding reported within 100 m on 25 past storm days (29 incidents).,False
-N-55615,Catch Basin Drain,Castro/Upper Market,-122.433260657,37.766723757,37,High,29,25,29,0.326,Flooding reported within 100 m on 25 past storm days (29 incidents).,False
-N-56055,Catch Basin Drain,Noe Valley,-122.424457296,37.742979765,38,High,29,24,29,0.326,Flooding reported within 100 m on 24 past storm days (29 incidents).,False
-N-63057,Catch Basin Drain,Bayview Hunters Point,-122.393747589,37.746090292,39,High,29,18,29,0.326,Flooding reported within 100 m on 18 past storm days (29 incidents).,False
-N-339175,Catch Basin Drain,Nob Hill,-122.421474375,37.786867279,40,High,28,22,28,0.315,Flooding reported within 100 m on 22 past storm days (28 incidents).,False
-N-389973,Catch Basin Drain,South of Market,-122.406302841,37.777788784,41,High,28,24,28,0.315,Flooding reported within 100 m on 24 past storm days (28 incidents).,False
-N-43611,Catch Basin Drain,Noe Valley,-122.427179965,37.747748442,42,High,28,23,28,0.315,Flooding reported within 100 m on 23 past storm days (28 incidents).,False
-N-44828,Catch Basin Drain,Russian Hill,-122.421016252,37.800937562,43,High,28,22,28,0.315,Flooding reported within 100 m on 22 past storm days (28 incidents).,False
-N-59819,Catch Basin Drain,Western Addition,-122.430246144,37.778904747,44,High,28,21,28,0.315,Flooding reported within 100 m on 21 past storm days (28 incidents).,False
-N-69901,Catch Basin Drain,Inner Richmond,-122.464478247,37.784736054,45,High,28,24,28,0.315,Flooding reported within 100 m on 24 past storm days (28 incidents).,False
-N-11029,Storm Water Inlet Drain,Russian Hill,-122.423094997,37.797247083,46,High,27,25,27,0.303,Flooding reported within 100 m on 25 past storm days (27 incidents).,False
-N-390270,Catch Basin Drain,Hayes Valley,-122.425888912,37.774167172,47,High,27,22,27,0.303,Flooding reported within 100 m on 22 past storm days (27 incidents).,False
-N-390346,Catch Basin Drain,Golden Gate Park,-122.445960088,37.772660603,48,High,27,19,27,0.303,Flooding reported within 100 m on 19 past storm days (27 incidents).,False
-N-43336,Catch Basin Drain,Castro/Upper Market,-122.435582901,37.765786715,49,High,27,25,27,0.303,Flooding reported within 100 m on 25 past storm days (27 incidents).,False
-N-44495,Catch Basin Drain,Pacific Heights,-122.426620263,37.794449908,50,High,27,20,27,0.303,Flooding reported within 100 m on 20 past storm days (27 incidents).,False
-N-47645,Catch Basin Drain,Western Addition,-122.424230912,37.782534902,51,High,27,24,27,0.303,Flooding reported within 100 m on 24 past storm days (27 incidents).,False
-N-49382,Catch Basin Drain,Noe Valley,-122.427663608,37.755012038,52,High,27,24,27,0.303,Flooding reported within 100 m on 24 past storm days (27 incidents).,False
-N-384312,Catch Basin Drain,Haight Ashbury,-122.43384787,37.77258252,53,High,26,22,26,0.292,Flooding reported within 100 m on 22 past storm days (26 incidents).,False
-N-419753,Catch Basin Drain,Hayes Valley,-122.424884064,37.777095862,54,High,27,22,26,0.292,Flooding reported within 100 m on 22 past storm days (27 incidents).,False
-N-51999,Catch Basin Drain,Pacific Heights,-122.435184504,37.786727082,55,High,26,24,26,0.292,Flooding reported within 100 m on 24 past storm days (26 incidents).,False
-N-55735,Catch Basin Drain,Pacific Heights,-122.430465647,37.789247365,56,High,26,21,26,0.292,Flooding reported within 100 m on 21 past storm days (26 incidents).,False
-N-57973,Catch Basin Drain,Lone Mountain/USF,-122.446420033,37.774930532,57,High,26,24,26,0.292,Flooding reported within 100 m on 24 past storm days (26 incidents).,False
-N-69310,Catch Basin Drain,North Beach,-122.41095354,37.801247144,58,High,26,23,26,0.292,Flooding reported within 100 m on 23 past storm days (26 incidents).,False
-N-315979,Catch Basin Drain,Mission,-122.415091489,37.768633364,59,High,25,18,25,0.281,Flooding reported within 100 m on 18 past storm days (25 incidents).,False
-N-320230,Catch Basin Drain,South of Market,-122.411854286,37.770241969,60,High,25,20,25,0.281,Flooding reported within 100 m on 20 past storm days (25 incidents).,False
-N-335245,Catch Basin Drain,Bernal Heights,-122.405927708,37.748803681,61,High,25,22,25,0.281,Flooding reported within 100 m on 22 past storm days (25 incidents).,False
-N-385938,Catch Basin Drain,Haight Ashbury,-122.445194606,37.770298188,62,High,25,21,25,0.281,Flooding reported within 100 m on 21 past storm days (25 incidents).,False
-N-388555,Catch Basin Drain,Bernal Heights,-122.411150198,37.734845627,63,High,25,21,25,0.281,Flooding reported within 100 m on 21 past storm days (25 incidents).,False
-N-415538,Catch Basin Drain,Western Addition,-122.431031047,37.784353127,64,High,25,21,25,0.281,Flooding reported within 100 m on 21 past storm days (25 incidents).,False
-N-44496,Catch Basin Drain,Pacific Heights,-122.424997246,37.794662298,65,High,25,23,25,0.281,Flooding reported within 100 m on 23 past storm days (25 incidents).,False
-N-47048,Catch Basin Drain,Castro/Upper Market,-122.436057868,37.760769498,66,High,25,18,25,0.281,Flooding reported within 100 m on 18 past storm days (25 incidents).,False
-N-51309,Catch Basin Drain,Pacific Heights,-122.443140678,37.793309749,67,High,25,23,25,0.281,Flooding reported within 100 m on 23 past storm days (25 incidents).,False
-N-54894,Catch Basin Drain,Hayes Valley,-122.429301474,37.774251408,68,High,25,20,25,0.281,Flooding reported within 100 m on 20 past storm days (25 incidents).,False
-N-58568,Catch Basin Drain,Western Addition,-122.426939059,37.780131983,69,High,25,22,25,0.281,Flooding reported within 100 m on 22 past storm days (25 incidents).,False
-N-67630,Catch Basin Drain,Lone Mountain/USF,-122.452693632,37.773032562,70,High,26,22,25,0.281,Flooding reported within 100 m on 22 past storm days (26 incidents).,False
-N-340817,Catch Basin Drain,Bayview Hunters Point,-122.391524781,37.749982505,71,High,24,17,24,0.27,Flooding reported within 100 m on 17 past storm days (24 incidents).,False
-N-342828,Catch Basin Drain,Financial District/South Beach,-122.393813136,37.790384072,72,High,24,20,24,0.27,Flooding reported within 100 m on 20 past storm days (24 incidents).,False
-N-70760,Catch Basin Drain,Inner Sunset,-122.462068323,37.751926913,73,High,24,23,24,0.27,Flooding reported within 100 m on 23 past storm days (24 incidents).,False
-N-339009,Catch Basin Drain,Tenderloin,-122.420146366,37.78029518,74,High,23,18,23,0.258,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
-N-339127,Catch Basin Drain,Western Addition,-122.421464733,37.784793662,75,High,23,19,23,0.258,Flooding reported within 100 m on 19 past storm days (23 incidents).,False
-N-387837,Catch Basin Drain,Hayes Valley,-122.423385834,37.775375759,76,High,23,17,23,0.258,Flooding reported within 100 m on 17 past storm days (23 incidents).,False
-N-408352,Catch Basin Drain,Financial District/South Beach,-122.394316668,37.787247207,77,High,23,18,23,0.258,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
-N-43952,Catch Basin Drain,Noe Valley,-122.429594622,37.749908337,78,High,23,20,23,0.258,Flooding reported within 100 m on 20 past storm days (23 incidents).,False
-N-53768,Catch Basin Drain,Financial District/South Beach,-122.39568327,37.781320095,79,High,23,21,23,0.258,Flooding reported within 100 m on 21 past storm days (23 incidents).,False
-N-54154,Catch Basin Drain,Western Addition,-122.422748253,37.783541439,80,High,23,22,23,0.258,Flooding reported within 100 m on 22 past storm days (23 incidents).,False
-N-55611,Catch Basin Drain,Castro/Upper Market,-122.431225301,37.766848146,81,High,23,18,23,0.258,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
-N-58056,Catch Basin Drain,Pacific Heights,-122.437041989,37.788408529,82,High,23,18,23,0.258,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
-N-61884,Catch Basin Drain,Hayes Valley,-122.438103727,37.775847819,83,High,23,18,23,0.258,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
-N-296953,Catch Basin Drain,Inner Richmond,-122.45886024,37.77925754,84,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-339362,Catch Basin Drain,Pacific Heights,-122.423231322,37.79385737,85,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-339643,Catch Basin Drain,Marina,-122.424304075,37.799272071,86,High,22,20,22,0.247,Flooding reported within 100 m on 20 past storm days (22 incidents).,False
-N-385894,Catch Basin Drain,Hayes Valley,-122.426315784,37.776315106,87,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-401541,Catch Basin Drain,Castro/Upper Market,-122.433203837,37.764400662,88,High,22,18,22,0.247,Flooding reported within 100 m on 18 past storm days (22 incidents).,False
-N-41992,Catch Basin Drain,Potrero Hill,-122.400257393,37.759725281,89,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-44178,Catch Basin Drain,Noe Valley,-122.438645137,37.75188545,90,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-51993,Catch Basin Drain,Pacific Heights,-122.438494872,37.787262712,91,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-52810,Catch Basin Drain,Marina,-122.440529466,37.796520473,92,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-56779,Catch Basin Drain,Lone Mountain/USF,-122.447163062,37.778519052,93,High,22,19,22,0.247,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
-N-59275,Catch Basin Drain,Inner Richmond,-122.464390085,37.781166897,94,High,22,16,22,0.247,Flooding reported within 100 m on 16 past storm days (22 incidents).,False
-N-60773,Catch Basin Drain,South of Market,-122.400309374,37.777666327,95,High,22,16,22,0.247,Flooding reported within 100 m on 16 past storm days (22 incidents).,False
-N-297586,Catch Basin Drain,Bayview Hunters Point,-122.406875165,37.738826414,96,High,21,20,21,0.236,Flooding reported within 100 m on 20 past storm days (21 incidents).,False
-N-313817,Catch Basin Drain,Pacific Heights,-122.422657082,37.791125099,97,High,21,16,21,0.236,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
-N-31590,Catch Basin Drain,West of Twin Peaks,-122.435303368,37.732335721,98,High,21,20,21,0.236,Flooding reported within 100 m on 20 past storm days (21 incidents).,False
-N-347958,Catch Basin Drain,Financial District/South Beach,-122.389362164,37.783893791,99,High,21,18,21,0.236,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
-N-392285,Storm Water Inlet Drain,Japantown,-122.437332333,37.784525462,100,High,21,18,21,0.236,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
-N-410861,Catch Basin Drain,West of Twin Peaks,-122.471529499,37.731641758,101,Watch,21,19,21,0.236,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
-N-421386,Catch Basin Drain,Hayes Valley,-122.437352938,37.773253875,102,Watch,21,16,21,0.236,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
-N-42689,Catch Basin Drain,Inner Sunset,-122.464905157,37.760286421,103,Watch,21,16,21,0.236,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
-N-43550,Catch Basin Drain,Pacific Heights,-122.441243973,37.791561753,104,Watch,21,18,21,0.236,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
-N-43846,Catch Basin Drain,Western Addition,-122.424651438,37.785546488,105,Watch,21,18,21,0.236,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
-N-47696,Catch Basin Drain,Presidio Heights,-122.443828136,37.787545123,106,Watch,21,19,21,0.236,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
-N-49091,Catch Basin Drain,Mission,-122.422640388,37.748109955,107,Watch,21,16,21,0.236,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
-N-51371,Catch Basin Drain,Inner Sunset,-122.466009731,37.758366651,108,Watch,21,17,21,0.236,Flooding reported within 100 m on 17 past storm days (21 incidents).,False
-N-52050,Catch Basin Drain,Marina,-122.430475485,37.796840975,109,Watch,21,18,21,0.236,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
-N-53189,Catch Basin Drain,Marina,-122.436895372,37.796027198,110,Watch,21,17,21,0.236,Flooding reported within 100 m on 17 past storm days (21 incidents).,False
-N-54095,Catch Basin Drain,Western Addition,-122.440889241,37.78217471,111,Watch,21,19,21,0.236,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
-N-59051,Catch Basin Drain,Hayes Valley,-122.434219191,37.774431177,112,Watch,21,18,21,0.236,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
-N-62423,Catch Basin Drain,Presidio Heights,-122.443099786,37.783966551,113,Watch,21,17,21,0.236,Flooding reported within 100 m on 17 past storm days (21 incidents).,False
-N-294046,Catch Basin Drain,Mission,-122.422498977,37.772313469,114,Watch,22,21,20,0.225,Flooding reported within 100 m on 21 past storm days (22 incidents).,False
-N-338509,Catch Basin Drain,West of Twin Peaks,-122.46328318,37.748092364,115,Watch,20,20,20,0.225,Flooding reported within 100 m on 20 past storm days (20 incidents).,False
-N-342866,Catch Basin Drain,South of Market,-122.397650546,37.77834536,116,Watch,20,19,20,0.225,Flooding reported within 100 m on 19 past storm days (20 incidents).,False
-N-387766,Catch Basin Drain,Russian Hill,-122.423760323,37.806132524,117,Watch,20,17,20,0.225,Flooding reported within 100 m on 17 past storm days (20 incidents).,False
-N-393195,Curb Inlet: Drain w/ no grate,West of Twin Peaks,-122.472359128,37.724777714,118,Watch,20,14,20,0.225,Flooding reported within 100 m on 14 past storm days (20 incidents).,False
-N-393793,LID / Other surface flow outlet point,Bayview Hunters Point,-122.387450092,37.742820543,119,Watch,20,15,20,0.225,Flooding reported within 100 m on 15 past storm days (20 incidents).,False
-N-401490,Catch Basin Drain,Inner Sunset,-122.46628138,37.76209071,120,Watch,20,18,20,0.225,Flooding reported within 100 m on 18 past storm days (20 incidents).,False
-N-403282,Catch Basin Drain,Castro/Upper Market,-122.430586578,37.762052154,121,Watch,20,15,20,0.225,Flooding reported within 100 m on 15 past storm days (20 incidents).,False
-N-43256,Catch Basin Drain,Outer Richmond,-122.488575005,37.772461745,122,Watch,20,18,20,0.225,Flooding reported within 100 m on 18 past storm days (20 incidents).,False
-N-44640,Catch Basin Drain,Presidio Heights,-122.446925439,37.78708934,123,Watch,20,18,20,0.225,Flooding reported within 100 m on 18 past storm days (20 incidents).,False
-N-46167,Catch Basin Drain,Inner Sunset,-122.466226045,37.763965892,124,Watch,20,16,20,0.225,Flooding reported within 100 m on 16 past storm days (20 incidents).,False
-N-46925,Catch Basin Drain,Western Addition,-122.432059453,37.779635355,125,Watch,20,20,20,0.225,Flooding reported within 100 m on 20 past storm days (20 incidents).,False
-N-51190,Catch Basin Drain,Mission,-122.425168535,37.753387608,126,Watch,20,17,20,0.225,Flooding reported within 100 m on 17 past storm days (20 incidents).,False
-N-53454,Catch Basin Drain,Western Addition,-122.423527211,37.787400373,127,Watch,20,17,20,0.225,Flooding reported within 100 m on 17 past storm days (20 incidents).,False
-N-53756,Catch Basin Drain,Mission Bay,-122.395733793,37.774051764,128,Watch,20,13,20,0.225,Flooding reported within 100 m on 13 past storm days (20 incidents).,False
-N-55990,Catch Basin Drain,Noe Valley,-122.431899509,37.750682513,129,Watch,20,17,20,0.225,Flooding reported within 100 m on 17 past storm days (20 incidents).,False
-N-337967,Storm Water Inlet Drain,Marina,-122.437926562,37.806436327,130,Watch,19,14,19,0.213,Flooding reported within 100 m on 14 past storm days (19 incidents).,False
-N-349903,Catch Basin Drain,Potrero Hill,-122.393202626,37.757262532,131,Watch,19,13,19,0.213,Flooding reported within 100 m on 13 past storm days (19 incidents).,False
-N-385872,Catch Basin Drain,Haight Ashbury,-122.450763812,37.769394872,132,Watch,19,13,19,0.213,Flooding reported within 100 m on 13 past storm days (19 incidents).,False
-N-413776,Catch Basin Drain,Glen Park,-122.43501357,37.734030516,133,Watch,19,16,19,0.213,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
-N-46787,Catch Basin Drain,Marina,-122.435426307,37.797178208,134,Watch,19,19,19,0.213,Flooding reported within 100 m on 19 past storm days (19 incidents).,False
-N-53343,Catch Basin Drain,Nob Hill,-122.41218751,37.790615686,135,Watch,19,14,19,0.213,Flooding reported within 100 m on 14 past storm days (19 incidents).,False
-N-54548,Catch Basin Drain,Castro/Upper Market,-122.445320344,37.762038153,136,Watch,19,16,19,0.213,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
-N-55258,Catch Basin Drain,Mission,-122.420710456,37.753772123,137,Watch,19,16,19,0.213,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
-N-55337,Catch Basin Drain,Mission,-122.412041202,37.760426076,138,Watch,19,16,19,0.213,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
-N-56057,Catch Basin Drain,Noe Valley,-122.426710835,37.742949767,139,Watch,19,17,19,0.213,Flooding reported within 100 m on 17 past storm days (19 incidents).,False
-N-296257,Catch Basin Drain,Hayes Valley,-122.421412958,37.777028242,140,Watch,20,14,18,0.202,Flooding reported within 100 m on 14 past storm days (20 incidents).,False
-N-296933,Catch Basin Drain,Tenderloin,-122.418006146,37.776628387,141,Watch,23,19,18,0.202,Flooding reported within 100 m on 19 past storm days (23 incidents).,False
-N-349967,Catch Basin Drain,South of Market,-122.402144536,37.77662663,142,Watch,18,15,18,0.202,Flooding reported within 100 m on 15 past storm days (18 incidents).,False
-N-384343,Catch Basin Drain,Hayes Valley,-122.4291236,37.769545564,143,Watch,18,15,18,0.202,Flooding reported within 100 m on 15 past storm days (18 incidents).,False
-N-386954,Catch Basin Drain,Outer Mission,-122.438858733,37.721551832,144,Watch,18,12,18,0.202,Flooding reported within 100 m on 12 past storm days (18 incidents).,False
-N-389763,Catch Basin Drain,North Beach,-122.413873545,37.802954477,145,Watch,18,16,18,0.202,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
-N-400422,Catch Basin Drain,Financial District/South Beach,-122.389292301,37.786611783,146,Watch,18,14,18,0.202,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
-N-405723,Catch Basin Drain,South of Market,-122.409510213,37.775321502,147,Watch,18,17,18,0.202,Flooding reported within 100 m on 17 past storm days (18 incidents).,False
-N-42784,Catch Basin Drain,Inner Richmond,-122.462353959,37.784998841,148,Watch,18,14,18,0.202,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
-N-43342,Catch Basin Drain,Mission,-122.424976596,37.761434501,149,Watch,18,14,18,0.202,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
-N-43638,Catch Basin Drain,Inner Richmond,-122.468763254,37.784548508,150,Watch,18,16,18,0.202,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
-N-46933,Catch Basin Drain,Hayes Valley,-122.427643677,37.774462496,151,Watch,18,17,18,0.202,Flooding reported within 100 m on 17 past storm days (18 incidents).,False
-N-51208,Catch Basin Drain,South of Market,-122.413332789,37.777447541,152,Watch,18,14,18,0.202,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
-N-51248,Catch Basin Drain,Pacific Heights,-122.44036612,37.787024272,153,Watch,18,14,18,0.202,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
-N-51313,Catch Basin Drain,Pacific Heights,-122.430108128,37.794980361,154,Watch,18,16,18,0.202,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
-N-54132,Catch Basin Drain,Haight Ashbury,-122.450250624,37.766791319,155,Watch,18,11,18,0.202,Flooding reported within 100 m on 11 past storm days (18 incidents).,False
-N-54554,Catch Basin Drain,Western Addition,-122.430442341,37.781609331,156,Watch,18,14,18,0.202,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
-N-55475,Catch Basin Drain,Western Addition,-122.432808213,37.784163269,157,Watch,53,31,18,0.202,Flooding reported within 100 m on 31 past storm days (53 incidents).,False
-N-57370,Catch Basin Drain,Mission,-122.415193285,37.762967699,158,Watch,18,13,18,0.202,Flooding reported within 100 m on 13 past storm days (18 incidents).,False
-N-316782,Catch Basin Drain,Bayview Hunters Point,-122.389265118,37.745117356,159,Watch,17,14,17,0.191,Flooding reported within 100 m on 14 past storm days (17 incidents).,False
-N-333319,Catch Basin Drain,Mission,-122.406211494,37.753077457,160,Watch,17,16,17,0.191,Flooding reported within 100 m on 16 past storm days (17 incidents).,False
-N-385534,Catch Basin Drain,Marina,-122.440898042,37.799084512,161,Watch,17,15,17,0.191,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
-N-386332,Caltrans G4 Grate Inlet,West of Twin Peaks,-122.470335138,37.738006156,162,Watch,17,12,17,0.191,Flooding reported within 100 m on 12 past storm days (17 incidents).,False
-N-397232,Catch Basin Drain,Golden Gate Park,-122.450741351,37.771536135,163,Watch,17,17,17,0.191,Flooding reported within 100 m on 17 past storm days (17 incidents).,False
-N-43236,Catch Basin Drain,Golden Gate Park,-122.458186173,37.774249908,164,Watch,17,15,17,0.191,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
-N-43491,Catch Basin Drain,Mission,-122.422772049,37.764419815,165,Watch,17,12,17,0.191,Flooding reported within 100 m on 12 past storm days (17 incidents).,False
-N-43651,Catch Basin Drain,Bernal Heights,-122.420662274,37.742369974,166,Watch,17,15,17,0.191,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
-N-44568,Catch Basin Drain,West of Twin Peaks,-122.46438697,37.752829123,167,Watch,17,15,17,0.191,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
-N-48518,Catch Basin Drain,Mission,-122.419276455,37.748259112,168,Watch,17,13,17,0.191,Flooding reported within 100 m on 13 past storm days (17 incidents).,False
-N-49668,Catch Basin Drain,Pacific Heights,-122.426413806,37.793441994,169,Watch,21,17,17,0.191,Flooding reported within 100 m on 17 past storm days (21 incidents).,False
-N-52324,Catch Basin Drain,Inner Sunset,-122.463695241,37.758472343,170,Watch,17,14,17,0.191,Flooding reported within 100 m on 14 past storm days (17 incidents).,False
-N-57083,Catch Basin Drain,Pacific Heights,-122.428475693,37.787740543,171,Watch,17,16,17,0.191,Flooding reported within 100 m on 16 past storm days (17 incidents).,False
-N-61979,Catch Basin Drain,Tenderloin,-122.419623662,37.777840474,172,Watch,17,15,17,0.191,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
-N-15629,Catch Basin Drain,Chinatown,-122.409688757,37.799942099,173,Watch,17,14,16,0.18,Flooding reported within 100 m on 14 past storm days (17 incidents).,False
-N-310986,Catch Basin Drain,Inner Richmond,-122.472289676,37.782013285,174,Watch,16,12,16,0.18,Flooding reported within 100 m on 12 past storm days (16 incidents).,False
-N-319594,Catch Basin Drain,Hayes Valley,-122.440682999,37.77287968,175,Watch,16,12,16,0.18,Flooding reported within 100 m on 12 past storm days (16 incidents).,False
-N-339040,Catch Basin Drain,Tenderloin,-122.420529656,37.782197128,176,Watch,17,14,16,0.18,Flooding reported within 100 m on 14 past storm days (17 incidents).,False
-N-339803,Catch Basin Drain,Russian Hill,-122.424395773,37.801445863,177,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-390150,Catch Basin Drain,South of Market,-122.404217747,37.77372566,178,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-41879,Catch Basin Drain,Sunset/Parkside,-122.505388272,37.735635033,179,Watch,16,15,16,0.18,Flooding reported within 100 m on 15 past storm days (16 incidents).,False
-N-432890,Catch Basin Drain,West of Twin Peaks,-122.441375582,37.729562717,180,Watch,16,11,16,0.18,Flooding reported within 100 m on 11 past storm days (16 incidents).,False
-N-43626,Catch Basin Drain,Marina,-122.437430562,37.797869195,181,Watch,16,15,16,0.18,Flooding reported within 100 m on 15 past storm days (16 incidents).,False
-N-43931,Catch Basin Drain,Mission,-122.417771333,37.766858172,182,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-44826,Catch Basin Drain,Marina,-122.430694014,37.798726074,183,Watch,16,12,16,0.18,Flooding reported within 100 m on 12 past storm days (16 incidents).,False
-N-45400,Catch Basin Drain,Mission,-122.419517629,37.762405647,184,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-45997,Catch Basin Drain,Bayview Hunters Point,-122.391776377,37.745674455,185,Watch,16,12,16,0.18,Flooding reported within 100 m on 12 past storm days (16 incidents).,False
-N-47401,Catch Basin Drain,Outer Richmond,-122.479466882,37.780190436,186,Watch,16,12,16,0.18,Flooding reported within 100 m on 12 past storm days (16 incidents).,False
-N-48603,Catch Basin Drain,Bernal Heights,-122.414986871,37.748110112,187,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-49249,Catch Basin Drain,Pacific Heights,-122.439056283,37.790035976,188,Watch,16,15,16,0.18,Flooding reported within 100 m on 15 past storm days (16 incidents).,False
-N-52619,Catch Basin Drain,Portola,-122.404669359,37.730395137,189,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-54366,Catch Basin Drain,Mission,-122.418773383,37.772817336,190,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-57764,Catch Basin Drain,Inner Richmond,-122.471561977,37.778682096,191,Watch,16,15,16,0.18,Flooding reported within 100 m on 15 past storm days (16 incidents).,False
-N-61319,Catch Basin Drain,Russian Hill,-122.414225549,37.799891471,192,Watch,16,13,16,0.18,Flooding reported within 100 m on 13 past storm days (16 incidents).,False
-N-67617,Catch Basin Drain,Inner Richmond,-122.458701948,37.777246682,193,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-69865,Catch Basin Drain,Haight Ashbury,-122.43881613,37.771124158,194,Watch,16,14,16,0.18,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
-N-313106,Catch Basin Drain,Hayes Valley,-122.431613669,37.771515327,195,Watch,15,15,15,0.169,Flooding reported within 100 m on 15 past storm days (15 incidents).,False
-N-319720,Catch Basin Drain,Financial District/South Beach,-122.395387559,37.791594595,196,Watch,15,12,15,0.169,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
-N-345529,Catch Basin Drain,Sunset/Parkside,-122.477797604,37.743036458,197,Watch,15,10,15,0.169,Flooding reported within 100 m on 10 past storm days (15 incidents).,False
-N-347872,Catch Basin Drain,Bernal Heights,-122.420408368,37.735021702,198,Watch,15,12,15,0.169,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
-N-384281,Catch Basin Drain,Potrero Hill,-122.389341257,37.757817572,199,Watch,15,14,15,0.169,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
-N-390064,Catch Basin Drain,Tenderloin,-122.412745585,37.785370252,200,Watch,15,15,15,0.169,Flooding reported within 100 m on 15 past storm days (15 incidents).,False
-N-397294,Catch Basin Drain,Golden Gate Park,-122.442517616,37.772577891,201,Watch,15,13,15,0.169,Flooding reported within 100 m on 13 past storm days (15 incidents).,False
-N-43930,Catch Basin Drain,Mission,-122.41995391,37.766740142,202,Watch,15,12,15,0.169,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
-N-47700,Catch Basin Drain,Outer Richmond,-122.476251803,37.780337829,203,Watch,15,10,15,0.169,Flooding reported within 100 m on 10 past storm days (15 incidents).,False
-N-48386,Catch Basin Drain,Castro/Upper Market,-122.428357923,37.76215599,204,Watch,15,14,15,0.169,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
-N-51267,Catch Basin Drain,Mission,-122.425015298,37.751773843,205,Watch,15,12,15,0.169,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
-N-54674,Catch Basin Drain,Hayes Valley,-122.439199227,37.772996247,206,Watch,15,14,15,0.169,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
-N-55112,Catch Basin Drain,Western Addition,-122.427510568,37.782936528,207,Watch,15,14,15,0.169,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
-N-57139,Catch Basin Drain,Outer Mission,-122.430575704,37.731306424,208,Watch,15,12,15,0.169,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
-N-58447,Catch Basin Drain,Pacific Heights,-122.425569659,37.790059015,209,Watch,15,11,15,0.169,Flooding reported within 100 m on 11 past storm days (15 incidents).,False
-N-64058,Catch Basin Drain,Tenderloin,-122.41258558,37.781137651,210,Watch,15,15,15,0.169,Flooding reported within 100 m on 15 past storm days (15 incidents).,False
-N-300665,Catch Basin Drain,Twin Peaks,-122.452071708,37.751264213,211,Watch,14,11,14,0.157,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
-N-313137,Catch Basin Drain,Potrero Hill,-122.389483285,37.761173601,212,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-314621,Catch Basin Drain,Financial District/South Beach,-122.405408812,37.78623614,213,Watch,14,8,14,0.157,Flooding reported within 100 m on 8 past storm days (14 incidents).,False
-N-332895,Catch Basin Drain,Excelsior,-122.426550296,37.718499722,214,Watch,14,12,14,0.157,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
-N-385953,Catch Basin Drain,Haight Ashbury,-122.435343843,37.771644365,215,Watch,14,12,14,0.157,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
-N-389583,Catch Basin Drain,Marina,-122.432894435,37.798889122,216,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-390219,Catch Basin Drain,Mission,-122.420377077,37.771012564,217,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-392334,Catch Basin Drain,South of Market,-122.416506049,37.774731467,218,Watch,14,14,14,0.157,Flooding reported within 100 m on 14 past storm days (14 incidents).,False
-N-403786,Catch Basin Drain,Financial District/South Beach,-122.39704892,37.788559293,219,Watch,14,10,14,0.157,Flooding reported within 100 m on 10 past storm days (14 incidents).,False
-N-417096,Catch Basin Drain,Mission,-122.415385219,37.764851672,220,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-42995,Catch Basin Drain,Presidio Heights,-122.459356662,37.789249781,221,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-43627,Catch Basin Drain,Pacific Heights,-122.440314213,37.795464955,222,Watch,18,15,14,0.157,Flooding reported within 100 m on 15 past storm days (18 incidents).,False
-N-45303,Catch Basin Drain,Tenderloin,-122.412322148,37.78294874,223,Watch,14,12,14,0.157,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
-N-47847,Catch Basin Drain,Noe Valley,-122.434345918,37.752950613,224,Watch,14,14,14,0.157,Flooding reported within 100 m on 14 past storm days (14 incidents).,False
-N-51406,Catch Basin Drain,Marina,-122.42571453,37.799230539,225,Watch,27,20,14,0.157,Flooding reported within 100 m on 20 past storm days (27 incidents).,False
-N-51509,Catch Basin Drain,Outer Richmond,-122.488833736,37.776027476,226,Watch,14,12,14,0.157,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
-N-54427,Catch Basin Drain,Haight Ashbury,-122.437121607,37.772148897,227,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-57569,Catch Basin Drain,Pacific Heights,-122.431901551,37.788100368,228,Watch,14,11,14,0.157,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
-N-60731,Catch Basin Drain,Financial District/South Beach,-122.4034203,37.803933045,229,Watch,14,11,14,0.157,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
-N-62973,Catch Basin Drain,Mission,-122.4152634,37.753986779,230,Watch,14,11,14,0.157,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
-N-64417,Catch Basin Drain,South of Market,-122.406097779,37.779800287,231,Watch,14,12,14,0.157,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
-N-70378,Catch Basin Drain,Marina,-122.438884333,37.796728107,232,Watch,14,13,14,0.157,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
-N-302466,Catch Basin Drain,North Beach,-122.412707019,37.805290042,233,Watch,13,10,13,0.146,Flooding reported within 100 m on 10 past storm days (13 incidents).,False
-N-337934,Catch Basin Drain,Bernal Heights,-122.42380271,37.740604843,234,Watch,13,12,13,0.146,Flooding reported within 100 m on 12 past storm days (13 incidents).,False
-N-338002,Catch Basin Drain,Sunset/Parkside,-122.477942424,37.763457324,235,Watch,13,13,13,0.146,Flooding reported within 100 m on 13 past storm days (13 incidents).,False
-N-341376,Catch Basin Drain,Bernal Heights,-122.420790284,37.74574992,236,Watch,13,13,13,0.146,Flooding reported within 100 m on 13 past storm days (13 incidents).,False
-N-341434,Catch Basin Drain,Mission,-122.410262814,37.769813363,237,Watch,14,11,13,0.146,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
-N-347097,Catch Basin Drain,Portola,-122.407634416,37.735764626,238,Watch,18,18,13,0.146,Flooding reported within 100 m on 18 past storm days (18 incidents).,False
-N-389688,Catch Basin Drain,Russian Hill,-122.417438213,37.796984731,239,Watch,13,10,13,0.146,Flooding reported within 100 m on 10 past storm days (13 incidents).,False
-N-394832,Catch Basin Drain,West of Twin Peaks,-122.474969368,37.734444046,240,Watch,13,13,13,0.146,Flooding reported within 100 m on 13 past storm days (13 incidents).,False
-N-401198,Catch Basin Drain,Pacific Heights,-122.43559126,37.792401098,241,Watch,13,9,13,0.146,Flooding reported within 100 m on 9 past storm days (13 incidents).,False
-N-414739,Storm Water Inlet Drain,Bayview Hunters Point,-122.37628223,37.730264768,242,Watch,13,11,13,0.146,Flooding reported within 100 m on 11 past storm days (13 incidents).,False
-N-41781,Catch Basin Drain,Bayview Hunters Point,-122.387158923,37.741178425,243,Watch,13,12,13,0.146,Flooding reported within 100 m on 12 past storm days (13 incidents).,False
-N-43304,Catch Basin Drain,Noe Valley,-122.438255945,37.749384939,244,Watch,13,10,13,0.146,Flooding reported within 100 m on 10 past storm days (13 incidents).,False
-N-43597,Catch Basin Drain,Mission,-122.41676714,37.758719968,245,Watch,13,11,13,0.146,Flooding reported within 100 m on 11 past storm days (13 incidents).,False
-N-45149,Catch Basin Drain,Noe Valley,-122.431222341,37.743494228,246,Watch,13,13,13,0.146,Flooding reported within 100 m on 13 past storm days (13 incidents).,False
-N-47515,Catch Basin Drain,Pacific Heights,-122.444559745,37.791138004,247,Watch,13,11,13,0.146,Flooding reported within 100 m on 11 past storm days (13 incidents).,False
-N-47523,Catch Basin Drain,Haight Ashbury,-122.443757825,37.770486627,248,Watch,14,9,13,0.146,Flooding reported within 100 m on 9 past storm days (14 incidents).,False
-N-48229,Catch Basin Drain,Marina,-122.426992663,37.796335986,249,Watch,13,7,13,0.146,Flooding reported within 100 m on 7 past storm days (13 incidents).,False
-N-49164,Catch Basin Drain,Noe Valley,-122.428974528,37.743502716,250,Watch,13,12,13,0.146,Flooding reported within 100 m on 12 past storm days (13 incidents).,False
+N-47000,Catch Basin Drain,Western Addition,-122.422368631,37.781680097,1,Urgent,90,64,90,1.0,Flooding reported within 100 m on 64 past storm days (90 incidents).,False
+N-54721,Catch Basin Drain,Japantown,-122.433754381,37.784473474,2,Urgent,74,50,74,0.822,Flooding reported within 100 m on 50 past storm days (74 incidents).,False
+N-423181,Catch Basin Drain,Mission Bay,-122.400262852,37.77526835,3,Urgent,61,44,61,0.678,Flooding reported within 100 m on 44 past storm days (61 incidents).,False
+N-46359,Catch Basin Drain,Western Addition,-122.439419647,37.782368422,4,Urgent,58,40,58,0.644,Flooding reported within 100 m on 40 past storm days (58 incidents).,False
+N-60229,Catch Basin Drain,South of Market,-122.40267337,37.779199484,5,Urgent,54,36,54,0.6,Flooding reported within 100 m on 36 past storm days (54 incidents).,False
+N-349961,Catch Basin Drain,South of Market,-122.404144414,37.777449667,6,Urgent,46,30,46,0.511,Flooding reported within 100 m on 30 past storm days (46 incidents).,False
+N-349890,Catch Basin Drain,Western Addition,-122.423276306,37.781183438,7,Urgent,73,48,45,0.5,Flooding reported within 100 m on 48 past storm days (73 incidents).,False
+N-47417,Catch Basin Drain,Mission Bay,-122.394320864,37.776388328,8,Urgent,45,27,45,0.5,Flooding reported within 100 m on 27 past storm days (45 incidents).,False
+N-55478,Catch Basin Drain,Pacific Heights,-122.442184479,37.787754217,9,Urgent,45,32,45,0.5,Flooding reported within 100 m on 32 past storm days (45 incidents).,False
+N-58456,Catch Basin Drain,Lone Mountain/USF,-122.45403531,37.772055923,10,Urgent,44,28,44,0.489,Flooding reported within 100 m on 28 past storm days (44 incidents).,False
+N-63502,Catch Basin Drain,Pacific Heights,-122.433369096,37.786963487,11,Urgent,43,39,43,0.478,Flooding reported within 100 m on 39 past storm days (43 incidents).,False
+N-384301,Catch Basin Drain,Hayes Valley,-122.435743683,37.774236717,12,Urgent,42,39,42,0.467,Flooding reported within 100 m on 39 past storm days (42 incidents).,False
+N-42386,Catch Basin Drain,Inner Richmond,-122.471986844,37.784567665,13,Urgent,42,33,42,0.467,Flooding reported within 100 m on 33 past storm days (42 incidents).,False
+N-317060,Catch Basin Drain,Castro/Upper Market,-122.428381359,37.767815165,14,Urgent,41,26,41,0.456,Flooding reported within 100 m on 26 past storm days (41 incidents).,False
+N-319240,Catch Basin Drain,Hayes Valley,-122.422942184,37.777059904,15,Urgent,41,26,41,0.456,Flooding reported within 100 m on 26 past storm days (41 incidents).,False
+N-54017,Catch Basin Drain,Tenderloin,-122.418923524,37.775574407,16,Urgent,40,33,40,0.444,Flooding reported within 100 m on 33 past storm days (40 incidents).,False
+N-65174,Storm Water Inlet Drain,Bayview Hunters Point,-122.396509252,37.746470626,17,Urgent,38,27,38,0.422,Flooding reported within 100 m on 27 past storm days (38 incidents).,False
+N-318489,Catch Basin Drain,Pacific Heights,-122.425489701,37.788482961,18,Urgent,37,29,37,0.411,Flooding reported within 100 m on 29 past storm days (37 incidents).,False
+N-43625,Catch Basin Drain,Marina,-122.425363171,37.797488641,19,Urgent,37,27,37,0.411,Flooding reported within 100 m on 27 past storm days (37 incidents).,False
+N-296832,Catch Basin Drain,Pacific Heights,-122.435765862,37.790454759,20,Urgent,36,26,36,0.4,Flooding reported within 100 m on 26 past storm days (36 incidents).,False
+N-339408,Catch Basin Drain,Pacific Heights,-122.423681224,37.795629882,21,Urgent,36,28,36,0.4,Flooding reported within 100 m on 28 past storm days (36 incidents).,False
+N-54448,Catch Basin Drain,Hayes Valley,-122.421803017,37.778877383,22,Urgent,36,29,36,0.4,Flooding reported within 100 m on 29 past storm days (36 incidents).,False
+N-70792,Catch Basin Drain,South of Market,-122.41052323,37.778663476,23,Urgent,36,28,36,0.4,Flooding reported within 100 m on 28 past storm days (36 incidents).,False
+N-416701,Catch Basin Drain,Bernal Heights,-122.4092054,37.736168675,24,Urgent,35,30,35,0.389,Flooding reported within 100 m on 30 past storm days (35 incidents).,False
+N-47454,Catch Basin Drain,Bayview Hunters Point,-122.385981634,37.739575195,25,Urgent,35,25,35,0.389,Flooding reported within 100 m on 25 past storm days (35 incidents).,False
+N-53719,Catch Basin Drain,Western Addition,-122.424068206,37.79006064,26,High,35,27,35,0.389,Flooding reported within 100 m on 27 past storm days (35 incidents).,False
+N-68738,Catch Basin Drain,Bayview Hunters Point,-122.387300582,37.748602018,27,High,34,28,34,0.378,Flooding reported within 100 m on 28 past storm days (34 incidents).,False
+N-349939,Catch Basin Drain,Mission Bay,-122.398905452,37.774092756,28,High,37,23,33,0.367,Flooding reported within 100 m on 23 past storm days (37 incidents).,False
+N-44965,Catch Basin Drain,Noe Valley,-122.436153853,37.750425881,29,High,33,28,33,0.367,Flooding reported within 100 m on 28 past storm days (33 incidents).,False
+N-55326,Catch Basin Drain,Western Addition,-122.423151098,37.785548049,30,High,33,23,33,0.367,Flooding reported within 100 m on 23 past storm days (33 incidents).,False
+N-59548,Catch Basin Drain,Hayes Valley,-122.421410308,37.773710325,31,High,33,21,33,0.367,Flooding reported within 100 m on 21 past storm days (33 incidents).,False
+N-43983,Catch Basin Drain,Japantown,-122.439827275,37.784383788,32,High,32,28,32,0.356,Flooding reported within 100 m on 28 past storm days (32 incidents).,False
+N-55285,Catch Basin Drain,Castro/Upper Market,-122.426690946,37.766205522,33,High,32,19,32,0.356,Flooding reported within 100 m on 19 past storm days (32 incidents).,False
+N-349898,Catch Basin Drain,Hayes Valley,-122.423087396,37.779295235,34,High,32,24,31,0.344,Flooding reported within 100 m on 24 past storm days (32 incidents).,False
+N-56055,Catch Basin Drain,Noe Valley,-122.424457296,37.742979765,35,High,31,25,31,0.344,Flooding reported within 100 m on 25 past storm days (31 incidents).,False
+N-62223,Catch Basin Drain,Pacific Heights,-122.44180309,37.785886361,36,High,31,25,31,0.344,Flooding reported within 100 m on 25 past storm days (31 incidents).,False
+N-63057,Catch Basin Drain,Bayview Hunters Point,-122.393747589,37.746090292,37,High,31,19,31,0.344,Flooding reported within 100 m on 19 past storm days (31 incidents).,False
+N-419753,Catch Basin Drain,Hayes Valley,-122.424884064,37.777095862,38,High,33,23,30,0.333,Flooding reported within 100 m on 23 past storm days (33 incidents).,False
+N-55615,Catch Basin Drain,Castro/Upper Market,-122.433260657,37.766723757,39,High,30,26,30,0.333,Flooding reported within 100 m on 26 past storm days (30 incidents).,False
+N-339175,Catch Basin Drain,Nob Hill,-122.421474375,37.786867279,40,High,29,23,29,0.322,Flooding reported within 100 m on 23 past storm days (29 incidents).,False
+N-384312,Catch Basin Drain,Haight Ashbury,-122.43384787,37.77258252,41,High,29,23,29,0.322,Flooding reported within 100 m on 23 past storm days (29 incidents).,False
+N-384672,Catch Basin Drain,Mission,-122.41306544,37.770265624,42,High,29,20,29,0.322,Flooding reported within 100 m on 20 past storm days (29 incidents).,False
+N-389973,Catch Basin Drain,South of Market,-122.406302841,37.777788784,43,High,29,25,29,0.322,Flooding reported within 100 m on 25 past storm days (29 incidents).,False
+N-390346,Catch Basin Drain,Golden Gate Park,-122.445960088,37.772660603,44,High,29,20,29,0.322,Flooding reported within 100 m on 20 past storm days (29 incidents).,False
+N-43611,Catch Basin Drain,Noe Valley,-122.427179965,37.747748442,45,High,29,24,29,0.322,Flooding reported within 100 m on 24 past storm days (29 incidents).,False
+N-44828,Catch Basin Drain,Russian Hill,-122.421016252,37.800937562,46,High,29,23,29,0.322,Flooding reported within 100 m on 23 past storm days (29 incidents).,False
+N-47351,Catch Basin Drain,Marina,-122.447529851,37.800800702,47,High,29,25,29,0.322,Flooding reported within 100 m on 25 past storm days (29 incidents).,False
+N-51999,Catch Basin Drain,Pacific Heights,-122.435184504,37.786727082,48,High,29,27,29,0.322,Flooding reported within 100 m on 27 past storm days (29 incidents).,False
+N-53756,Catch Basin Drain,Mission Bay,-122.395733793,37.774051764,49,High,29,17,29,0.322,Flooding reported within 100 m on 17 past storm days (29 incidents).,False
+N-315979,Catch Basin Drain,Mission,-122.415091489,37.768633364,50,High,28,20,28,0.311,Flooding reported within 100 m on 20 past storm days (28 incidents).,False
+N-342828,Catch Basin Drain,Financial District/South Beach,-122.393813136,37.790384072,51,High,28,22,28,0.311,Flooding reported within 100 m on 22 past storm days (28 incidents).,False
+N-387837,Catch Basin Drain,Hayes Valley,-122.423385834,37.775375759,52,High,28,18,28,0.311,Flooding reported within 100 m on 18 past storm days (28 incidents).,False
+N-390270,Catch Basin Drain,Hayes Valley,-122.425888912,37.774167172,53,High,28,23,28,0.311,Flooding reported within 100 m on 23 past storm days (28 incidents).,False
+N-415538,Catch Basin Drain,Western Addition,-122.431031047,37.784353127,54,High,28,22,28,0.311,Flooding reported within 100 m on 22 past storm days (28 incidents).,False
+N-44495,Catch Basin Drain,Pacific Heights,-122.426620263,37.794449908,55,High,28,21,28,0.311,Flooding reported within 100 m on 21 past storm days (28 incidents).,False
+N-59819,Catch Basin Drain,Western Addition,-122.430246144,37.778904747,56,High,28,21,28,0.311,Flooding reported within 100 m on 21 past storm days (28 incidents).,False
+N-69310,Catch Basin Drain,North Beach,-122.41095354,37.801247144,57,High,28,25,28,0.311,Flooding reported within 100 m on 25 past storm days (28 incidents).,False
+N-69901,Catch Basin Drain,Inner Richmond,-122.464478247,37.784736054,58,High,28,24,28,0.311,Flooding reported within 100 m on 24 past storm days (28 incidents).,False
+N-11029,Storm Water Inlet Drain,Russian Hill,-122.423094997,37.797247083,59,High,27,25,27,0.3,Flooding reported within 100 m on 25 past storm days (27 incidents).,False
+N-43336,Catch Basin Drain,Castro/Upper Market,-122.435582901,37.765786715,60,High,27,25,27,0.3,Flooding reported within 100 m on 25 past storm days (27 incidents).,False
+N-44496,Catch Basin Drain,Pacific Heights,-122.424997246,37.794662298,61,High,27,24,27,0.3,Flooding reported within 100 m on 24 past storm days (27 incidents).,False
+N-47645,Catch Basin Drain,Western Addition,-122.424230912,37.782534902,62,High,27,24,27,0.3,Flooding reported within 100 m on 24 past storm days (27 incidents).,False
+N-49382,Catch Basin Drain,Noe Valley,-122.427663608,37.755012038,63,High,27,24,27,0.3,Flooding reported within 100 m on 24 past storm days (27 incidents).,False
+N-54894,Catch Basin Drain,Hayes Valley,-122.429301474,37.774251408,64,High,27,21,27,0.3,Flooding reported within 100 m on 21 past storm days (27 incidents).,False
+N-335245,Catch Basin Drain,Bernal Heights,-122.405927708,37.748803681,65,High,26,23,26,0.289,Flooding reported within 100 m on 23 past storm days (26 incidents).,False
+N-340817,Catch Basin Drain,Bayview Hunters Point,-122.391524781,37.749982505,66,High,26,18,26,0.289,Flooding reported within 100 m on 18 past storm days (26 incidents).,False
+N-408352,Catch Basin Drain,Financial District/South Beach,-122.394316668,37.787247207,67,High,26,20,26,0.289,Flooding reported within 100 m on 20 past storm days (26 incidents).,False
+N-44178,Catch Basin Drain,Noe Valley,-122.438645137,37.75188545,68,High,26,22,26,0.289,Flooding reported within 100 m on 22 past storm days (26 incidents).,False
+N-55735,Catch Basin Drain,Pacific Heights,-122.430465647,37.789247365,69,High,26,21,26,0.289,Flooding reported within 100 m on 21 past storm days (26 incidents).,False
+N-57973,Catch Basin Drain,Lone Mountain/USF,-122.446420033,37.774930532,70,High,26,24,26,0.289,Flooding reported within 100 m on 24 past storm days (26 incidents).,False
+N-67630,Catch Basin Drain,Lone Mountain/USF,-122.452693632,37.773032562,71,High,27,23,26,0.289,Flooding reported within 100 m on 23 past storm days (27 incidents).,False
+N-385938,Catch Basin Drain,Haight Ashbury,-122.445194606,37.770298188,72,High,25,21,25,0.278,Flooding reported within 100 m on 21 past storm days (25 incidents).,False
+N-388555,Catch Basin Drain,Bernal Heights,-122.411150198,37.734845627,73,High,25,21,25,0.278,Flooding reported within 100 m on 21 past storm days (25 incidents).,False
+N-47048,Catch Basin Drain,Castro/Upper Market,-122.436057868,37.760769498,74,High,25,18,25,0.278,Flooding reported within 100 m on 18 past storm days (25 incidents).,False
+N-51309,Catch Basin Drain,Pacific Heights,-122.443140678,37.793309749,75,High,25,23,25,0.278,Flooding reported within 100 m on 23 past storm days (25 incidents).,False
+N-53768,Catch Basin Drain,Financial District/South Beach,-122.39568327,37.781320095,76,High,25,22,25,0.278,Flooding reported within 100 m on 22 past storm days (25 incidents).,False
+N-54041,Catch Basin Drain,Hayes Valley,-122.437907091,37.774932463,77,High,25,19,25,0.278,Flooding reported within 100 m on 19 past storm days (25 incidents).,False
+N-58568,Catch Basin Drain,Western Addition,-122.426939059,37.780131983,78,High,25,22,25,0.278,Flooding reported within 100 m on 22 past storm days (25 incidents).,False
+N-313817,Catch Basin Drain,Pacific Heights,-122.422657082,37.791125099,79,High,24,17,24,0.267,Flooding reported within 100 m on 17 past storm days (24 incidents).,False
+N-31590,Catch Basin Drain,West of Twin Peaks,-122.435303368,37.732335721,80,High,24,22,24,0.267,Flooding reported within 100 m on 22 past storm days (24 incidents).,False
+N-42689,Catch Basin Drain,Inner Sunset,-122.464905157,37.760286421,81,High,24,19,24,0.267,Flooding reported within 100 m on 19 past storm days (24 incidents).,False
+N-43952,Catch Basin Drain,Noe Valley,-122.429594622,37.749908337,82,High,24,21,24,0.267,Flooding reported within 100 m on 21 past storm days (24 incidents).,False
+N-49093,Catch Basin Drain,Noe Valley,-122.422608246,37.74789985,83,High,24,17,24,0.267,Flooding reported within 100 m on 17 past storm days (24 incidents).,False
+N-55611,Catch Basin Drain,Castro/Upper Market,-122.431225301,37.766848146,84,High,24,19,24,0.267,Flooding reported within 100 m on 19 past storm days (24 incidents).,False
+N-60773,Catch Basin Drain,South of Market,-122.400309374,37.777666327,85,High,24,17,24,0.267,Flooding reported within 100 m on 17 past storm days (24 incidents).,False
+N-70760,Catch Basin Drain,Inner Sunset,-122.462068323,37.751926913,86,High,24,23,24,0.267,Flooding reported within 100 m on 23 past storm days (24 incidents).,False
+N-337967,Storm Water Inlet Drain,Marina,-122.437926562,37.806436327,87,High,23,16,23,0.256,Flooding reported within 100 m on 16 past storm days (23 incidents).,False
+N-339009,Catch Basin Drain,Tenderloin,-122.420146366,37.78029518,88,High,23,18,23,0.256,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
+N-339127,Catch Basin Drain,Western Addition,-122.421464733,37.784793662,89,High,23,19,23,0.256,Flooding reported within 100 m on 19 past storm days (23 incidents).,False
+N-339643,Catch Basin Drain,Marina,-122.424304075,37.799272071,90,High,23,21,23,0.256,Flooding reported within 100 m on 21 past storm days (23 incidents).,False
+N-347958,Catch Basin Drain,Financial District/South Beach,-122.389362164,37.783893791,91,High,23,19,23,0.256,Flooding reported within 100 m on 19 past storm days (23 incidents).,False
+N-392285,Storm Water Inlet Drain,Japantown,-122.437332333,37.784525462,92,High,23,19,23,0.256,Flooding reported within 100 m on 19 past storm days (23 incidents).,False
+N-51993,Catch Basin Drain,Pacific Heights,-122.438494872,37.787262712,93,High,23,20,23,0.256,Flooding reported within 100 m on 20 past storm days (23 incidents).,False
+N-52321,Catch Basin Drain,Inner Sunset,-122.464776329,37.758420837,94,High,23,18,23,0.256,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
+N-52810,Catch Basin Drain,Marina,-122.440529466,37.796520473,95,High,23,20,23,0.256,Flooding reported within 100 m on 20 past storm days (23 incidents).,False
+N-54154,Catch Basin Drain,Western Addition,-122.422748253,37.783541439,96,High,23,22,23,0.256,Flooding reported within 100 m on 22 past storm days (23 incidents).,False
+N-54824,Catch Basin Drain,Mission,-122.416632973,37.766820499,97,High,23,14,23,0.256,Flooding reported within 100 m on 14 past storm days (23 incidents).,False
+N-58056,Catch Basin Drain,Pacific Heights,-122.437041989,37.788408529,98,High,23,18,23,0.256,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
+N-59051,Catch Basin Drain,Hayes Valley,-122.434219191,37.774431177,99,High,23,19,23,0.256,Flooding reported within 100 m on 19 past storm days (23 incidents).,False
+N-62423,Catch Basin Drain,Presidio Heights,-122.443099786,37.783966551,100,High,23,18,23,0.256,Flooding reported within 100 m on 18 past storm days (23 incidents).,False
+N-296953,Catch Basin Drain,Inner Richmond,-122.45886024,37.77925754,101,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-339362,Catch Basin Drain,Pacific Heights,-122.423231322,37.79385737,102,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-342866,Catch Basin Drain,South of Market,-122.397650546,37.77834536,103,Watch,22,20,22,0.244,Flooding reported within 100 m on 20 past storm days (22 incidents).,False
+N-385894,Catch Basin Drain,Hayes Valley,-122.426315784,37.776315106,104,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-400423,Catch Basin Drain,Financial District/South Beach,-122.389258165,37.786638662,105,Watch,22,15,22,0.244,Flooding reported within 100 m on 15 past storm days (22 incidents).,False
+N-401490,Catch Basin Drain,Inner Sunset,-122.46628138,37.76209071,106,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-401541,Catch Basin Drain,Castro/Upper Market,-122.433203837,37.764400662,107,Watch,22,18,22,0.244,Flooding reported within 100 m on 18 past storm days (22 incidents).,False
+N-41992,Catch Basin Drain,Potrero Hill,-122.400257393,37.759725281,108,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-46167,Catch Basin Drain,Inner Sunset,-122.466226045,37.763965892,109,Watch,22,17,22,0.244,Flooding reported within 100 m on 17 past storm days (22 incidents).,False
+N-52050,Catch Basin Drain,Marina,-122.430475485,37.796840975,110,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-53189,Catch Basin Drain,Marina,-122.436895372,37.796027198,111,Watch,22,18,22,0.244,Flooding reported within 100 m on 18 past storm days (22 incidents).,False
+N-56779,Catch Basin Drain,Lone Mountain/USF,-122.447163062,37.778519052,112,Watch,22,19,22,0.244,Flooding reported within 100 m on 19 past storm days (22 incidents).,False
+N-57370,Catch Basin Drain,Mission,-122.415193285,37.762967699,113,Watch,22,15,22,0.244,Flooding reported within 100 m on 15 past storm days (22 incidents).,False
+N-59275,Catch Basin Drain,Inner Richmond,-122.464390085,37.781166897,114,Watch,22,16,22,0.244,Flooding reported within 100 m on 16 past storm days (22 incidents).,False
+N-294046,Catch Basin Drain,Mission,-122.422498977,37.772313469,115,Watch,24,23,21,0.233,Flooding reported within 100 m on 23 past storm days (24 incidents).,False
+N-297586,Catch Basin Drain,Bayview Hunters Point,-122.406875165,37.738826414,116,Watch,21,20,21,0.233,Flooding reported within 100 m on 20 past storm days (21 incidents).,False
+N-338509,Catch Basin Drain,West of Twin Peaks,-122.46328318,37.748092364,117,Watch,21,21,21,0.233,Flooding reported within 100 m on 21 past storm days (21 incidents).,False
+N-387766,Catch Basin Drain,Russian Hill,-122.423760323,37.806132524,118,Watch,21,18,21,0.233,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
+N-403282,Catch Basin Drain,Castro/Upper Market,-122.430586578,37.762052154,119,Watch,21,16,21,0.233,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
+N-405723,Catch Basin Drain,South of Market,-122.409510213,37.775321502,120,Watch,21,19,21,0.233,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
+N-410861,Catch Basin Drain,West of Twin Peaks,-122.471529499,37.731641758,121,Watch,21,19,21,0.233,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
+N-43550,Catch Basin Drain,Pacific Heights,-122.441243973,37.791561753,122,Watch,21,18,21,0.233,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
+N-43846,Catch Basin Drain,Western Addition,-122.424651438,37.785546488,123,Watch,21,18,21,0.233,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
+N-44640,Catch Basin Drain,Presidio Heights,-122.446925439,37.78708934,124,Watch,21,19,21,0.233,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
+N-47696,Catch Basin Drain,Presidio Heights,-122.443828136,37.787545123,125,Watch,21,19,21,0.233,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
+N-51190,Catch Basin Drain,Mission,-122.425168535,37.753387608,126,Watch,21,18,21,0.233,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
+N-54042,Catch Basin Drain,Haight Ashbury,-122.450600671,37.768525616,127,Watch,21,16,21,0.233,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
+N-54095,Catch Basin Drain,Western Addition,-122.440889241,37.78217471,128,Watch,21,19,21,0.233,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
+N-54426,Catch Basin Drain,Haight Ashbury,-122.437380025,37.772261782,129,Watch,21,16,21,0.233,Flooding reported within 100 m on 16 past storm days (21 incidents).,False
+N-55258,Catch Basin Drain,Mission,-122.420710456,37.753772123,130,Watch,21,17,21,0.233,Flooding reported within 100 m on 17 past storm days (21 incidents).,False
+N-55318,Catch Basin Drain,Western Addition,-122.432061876,37.780448545,131,Watch,21,19,21,0.233,Flooding reported within 100 m on 19 past storm days (21 incidents).,False
+N-55337,Catch Basin Drain,Mission,-122.412041202,37.760426076,132,Watch,21,17,21,0.233,Flooding reported within 100 m on 17 past storm days (21 incidents).,False
+N-55990,Catch Basin Drain,Noe Valley,-122.431899509,37.750682513,133,Watch,21,18,21,0.233,Flooding reported within 100 m on 18 past storm days (21 incidents).,False
+N-349967,Catch Basin Drain,South of Market,-122.402144536,37.77662663,134,Watch,20,16,20,0.222,Flooding reported within 100 m on 16 past storm days (20 incidents).,False
+N-384343,Catch Basin Drain,Hayes Valley,-122.4291236,37.769545564,135,Watch,20,16,20,0.222,Flooding reported within 100 m on 16 past storm days (20 incidents).,False
+N-390216,Catch Basin Drain,Hayes Valley,-122.421268474,37.776230378,136,Watch,20,13,20,0.222,Flooding reported within 100 m on 13 past storm days (20 incidents).,False
+N-393195,Curb Inlet: Drain w/ no grate,West of Twin Peaks,-122.472359128,37.724777714,137,Watch,20,14,20,0.222,Flooding reported within 100 m on 14 past storm days (20 incidents).,False
+N-393793,LID / Other surface flow outlet point,Bayview Hunters Point,-122.387450092,37.742820543,138,Watch,20,15,20,0.222,Flooding reported within 100 m on 15 past storm days (20 incidents).,False
+N-413776,Catch Basin Drain,Glen Park,-122.43501357,37.734030516,139,Watch,20,17,20,0.222,Flooding reported within 100 m on 17 past storm days (20 incidents).,False
+N-42784,Catch Basin Drain,Inner Richmond,-122.462353959,37.784998841,140,Watch,20,15,20,0.222,Flooding reported within 100 m on 15 past storm days (20 incidents).,False
+N-43256,Catch Basin Drain,Outer Richmond,-122.488575005,37.772461745,141,Watch,20,18,20,0.222,Flooding reported within 100 m on 18 past storm days (20 incidents).,False
+N-432890,Catch Basin Drain,West of Twin Peaks,-122.441375582,37.729562717,142,Watch,20,14,20,0.222,Flooding reported within 100 m on 14 past storm days (20 incidents).,False
+N-46787,Catch Basin Drain,Marina,-122.435426307,37.797178208,143,Watch,20,20,20,0.222,Flooding reported within 100 m on 20 past storm days (20 incidents).,False
+N-53454,Catch Basin Drain,Western Addition,-122.423527211,37.787400373,144,Watch,20,17,20,0.222,Flooding reported within 100 m on 17 past storm days (20 incidents).,False
+N-54554,Catch Basin Drain,Western Addition,-122.430442341,37.781609331,145,Watch,20,15,20,0.222,Flooding reported within 100 m on 15 past storm days (20 incidents).,False
+N-56057,Catch Basin Drain,Noe Valley,-122.426710835,37.742949767,146,Watch,20,18,20,0.222,Flooding reported within 100 m on 18 past storm days (20 incidents).,False
+N-57139,Catch Basin Drain,Outer Mission,-122.430575704,37.731306424,147,Watch,20,13,20,0.222,Flooding reported within 100 m on 13 past storm days (20 incidents).,False
+N-57569,Catch Basin Drain,Pacific Heights,-122.431901551,37.788100368,148,Watch,20,13,20,0.222,Flooding reported within 100 m on 13 past storm days (20 incidents).,False
+N-349903,Catch Basin Drain,Potrero Hill,-122.393202626,37.757262532,149,Watch,19,13,19,0.211,Flooding reported within 100 m on 13 past storm days (19 incidents).,False
+N-386332,Caltrans G4 Grate Inlet,West of Twin Peaks,-122.470335138,37.738006156,150,Watch,19,13,19,0.211,Flooding reported within 100 m on 13 past storm days (19 incidents).,False
+N-386954,Catch Basin Drain,Outer Mission,-122.438858733,37.721551832,151,Watch,19,13,19,0.211,Flooding reported within 100 m on 13 past storm days (19 incidents).,False
+N-389763,Catch Basin Drain,North Beach,-122.413873545,37.802954477,152,Watch,19,17,19,0.211,Flooding reported within 100 m on 17 past storm days (19 incidents).,False
+N-389803,Catch Basin Drain,Sunset/Parkside,-122.506168041,37.736224821,153,Watch,19,17,19,0.211,Flooding reported within 100 m on 17 past storm days (19 incidents).,False
+N-43236,Catch Basin Drain,Golden Gate Park,-122.458186173,37.774249908,154,Watch,19,16,19,0.211,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
+N-43342,Catch Basin Drain,Mission,-122.424976596,37.761434501,155,Watch,19,15,19,0.211,Flooding reported within 100 m on 15 past storm days (19 incidents).,False
+N-46523,Catch Basin Drain,Mission,-122.415212072,37.765251926,156,Watch,19,16,19,0.211,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
+N-46809,Catch Basin Drain,Golden Gate Park,-122.450908875,37.772288056,157,Watch,19,17,19,0.211,Flooding reported within 100 m on 17 past storm days (19 incidents).,False
+N-48518,Catch Basin Drain,Mission,-122.419276455,37.748259112,158,Watch,19,14,19,0.211,Flooding reported within 100 m on 14 past storm days (19 incidents).,False
+N-51208,Catch Basin Drain,South of Market,-122.413332789,37.777447541,159,Watch,19,15,19,0.211,Flooding reported within 100 m on 15 past storm days (19 incidents).,False
+N-53343,Catch Basin Drain,Nob Hill,-122.41218751,37.790615686,160,Watch,19,14,19,0.211,Flooding reported within 100 m on 14 past storm days (19 incidents).,False
+N-54548,Catch Basin Drain,Castro/Upper Market,-122.445320344,37.762038153,161,Watch,19,16,19,0.211,Flooding reported within 100 m on 16 past storm days (19 incidents).,False
+N-57083,Catch Basin Drain,Pacific Heights,-122.428475693,37.787740543,162,Watch,19,17,19,0.211,Flooding reported within 100 m on 17 past storm days (19 incidents).,False
+N-57764,Catch Basin Drain,Inner Richmond,-122.471561977,37.778682096,163,Watch,19,17,19,0.211,Flooding reported within 100 m on 17 past storm days (19 incidents).,False
+N-62580,Catch Basin Drain,Tenderloin,-122.417732937,37.776731845,164,Watch,24,20,19,0.211,Flooding reported within 100 m on 20 past storm days (24 incidents).,False
+N-302603,Catch Basin Drain,North Beach,-122.408234051,37.79966297,165,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-316782,Catch Basin Drain,Bayview Hunters Point,-122.389265118,37.745117356,166,Watch,18,15,18,0.2,Flooding reported within 100 m on 15 past storm days (18 incidents).,False
+N-319594,Catch Basin Drain,Hayes Valley,-122.440682999,37.77287968,167,Watch,18,13,18,0.2,Flooding reported within 100 m on 13 past storm days (18 incidents).,False
+N-332320,Catch Basin Drain,South of Market,-122.404958977,37.778915917,168,Watch,25,17,18,0.2,Flooding reported within 100 m on 17 past storm days (25 incidents).,False
+N-333319,Catch Basin Drain,Mission,-122.406211494,37.753077457,169,Watch,18,17,18,0.2,Flooding reported within 100 m on 17 past storm days (18 incidents).,False
+N-392334,Catch Basin Drain,South of Market,-122.416506049,37.774731467,170,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-43638,Catch Basin Drain,Inner Richmond,-122.468763254,37.784548508,171,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-43651,Catch Basin Drain,Bernal Heights,-122.420662274,37.742369974,172,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-43780,Catch Basin Drain,Noe Valley,-122.424775481,37.746297636,173,Watch,18,11,18,0.2,Flooding reported within 100 m on 11 past storm days (18 incidents).,False
+N-43993,Catch Basin Drain,Russian Hill,-122.424583489,37.802371679,174,Watch,18,17,18,0.2,Flooding reported within 100 m on 17 past storm days (18 incidents).,False
+N-44826,Catch Basin Drain,Marina,-122.430694014,37.798726074,175,Watch,18,13,18,0.2,Flooding reported within 100 m on 13 past storm days (18 incidents).,False
+N-46933,Catch Basin Drain,Hayes Valley,-122.427643677,37.774462496,176,Watch,18,17,18,0.2,Flooding reported within 100 m on 17 past storm days (18 incidents).,False
+N-47294,Catch Basin Drain,Inner Sunset,-122.464562523,37.752976477,177,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-51248,Catch Basin Drain,Pacific Heights,-122.44036612,37.787024272,178,Watch,18,14,18,0.2,Flooding reported within 100 m on 14 past storm days (18 incidents).,False
+N-51313,Catch Basin Drain,Pacific Heights,-122.430108128,37.794980361,179,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-51369,Catch Basin Drain,Inner Sunset,-122.466918129,37.758326733,180,Watch,20,16,18,0.2,Flooding reported within 100 m on 16 past storm days (20 incidents).,False
+N-52619,Catch Basin Drain,Portola,-122.404669359,37.730395137,181,Watch,18,16,18,0.2,Flooding reported within 100 m on 16 past storm days (18 incidents).,False
+N-55475,Catch Basin Drain,Western Addition,-122.432808213,37.784163269,182,Watch,58,33,18,0.2,Flooding reported within 100 m on 33 past storm days (58 incidents).,False
+N-69865,Catch Basin Drain,Haight Ashbury,-122.43881613,37.771124158,183,Watch,18,15,18,0.2,Flooding reported within 100 m on 15 past storm days (18 incidents).,False
+N-310986,Catch Basin Drain,Inner Richmond,-122.472289676,37.782013285,184,Watch,17,13,17,0.189,Flooding reported within 100 m on 13 past storm days (17 incidents).,False
+N-385534,Catch Basin Drain,Marina,-122.440898042,37.799084512,185,Watch,17,15,17,0.189,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
+N-390150,Catch Basin Drain,South of Market,-122.404217747,37.77372566,186,Watch,17,15,17,0.189,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
+N-421886,Catch Basin Drain,Financial District/South Beach,-122.394420009,37.792160279,187,Watch,17,15,17,0.189,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
+N-43491,Catch Basin Drain,Mission,-122.422772049,37.764419815,188,Watch,17,12,17,0.189,Flooding reported within 100 m on 12 past storm days (17 incidents).,False
+N-43626,Catch Basin Drain,Marina,-122.437430562,37.797869195,189,Watch,17,16,17,0.189,Flooding reported within 100 m on 16 past storm days (17 incidents).,False
+N-44477,Catch Basin Drain,Haight Ashbury,-122.45006921,37.766687128,190,Watch,17,11,17,0.189,Flooding reported within 100 m on 11 past storm days (17 incidents).,False
+N-45997,Catch Basin Drain,Bayview Hunters Point,-122.391776377,37.745674455,191,Watch,17,13,17,0.189,Flooding reported within 100 m on 13 past storm days (17 incidents).,False
+N-46525,Catch Basin Drain,Mission,-122.419943408,37.76661895,192,Watch,17,14,17,0.189,Flooding reported within 100 m on 14 past storm days (17 incidents).,False
+N-49668,Catch Basin Drain,Pacific Heights,-122.426413806,37.793441994,193,Watch,22,18,17,0.189,Flooding reported within 100 m on 18 past storm days (22 incidents).,False
+N-56211,Catch Basin Drain,Pacific Heights,-122.439081694,37.790161438,194,Watch,17,16,17,0.189,Flooding reported within 100 m on 16 past storm days (17 incidents).,False
+N-61979,Catch Basin Drain,Tenderloin,-122.419623662,37.777840474,195,Watch,17,15,17,0.189,Flooding reported within 100 m on 15 past storm days (17 incidents).,False
+N-64058,Catch Basin Drain,Tenderloin,-122.41258558,37.781137651,196,Watch,17,16,17,0.189,Flooding reported within 100 m on 16 past storm days (17 incidents).,False
+N-313106,Catch Basin Drain,Hayes Valley,-122.431613669,37.771515327,197,Watch,16,16,16,0.178,Flooding reported within 100 m on 16 past storm days (16 incidents).,False
+N-314621,Catch Basin Drain,Financial District/South Beach,-122.405408812,37.78623614,198,Watch,16,9,16,0.178,Flooding reported within 100 m on 9 past storm days (16 incidents).,False
+N-339040,Catch Basin Drain,Tenderloin,-122.420529656,37.782197128,199,Watch,17,14,16,0.178,Flooding reported within 100 m on 14 past storm days (17 incidents).,False
+N-345529,Catch Basin Drain,Sunset/Parkside,-122.477797604,37.743036458,200,Watch,16,11,16,0.178,Flooding reported within 100 m on 11 past storm days (16 incidents).,False
+N-347872,Catch Basin Drain,Bernal Heights,-122.420408368,37.735021702,201,Watch,16,13,16,0.178,Flooding reported within 100 m on 13 past storm days (16 incidents).,False
+N-385953,Catch Basin Drain,Haight Ashbury,-122.435343843,37.771644365,202,Watch,16,13,16,0.178,Flooding reported within 100 m on 13 past storm days (16 incidents).,False
+N-390064,Catch Basin Drain,Tenderloin,-122.412745585,37.785370252,203,Watch,16,16,16,0.178,Flooding reported within 100 m on 16 past storm days (16 incidents).,False
+N-397294,Catch Basin Drain,Golden Gate Park,-122.442517616,37.772577891,204,Watch,16,14,16,0.178,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
+N-43627,Catch Basin Drain,Pacific Heights,-122.440314213,37.795464955,205,Watch,20,16,16,0.178,Flooding reported within 100 m on 16 past storm days (20 incidents).,False
+N-45400,Catch Basin Drain,Mission,-122.419517629,37.762405647,206,Watch,16,14,16,0.178,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
+N-47366,Catch Basin Drain,Bayview Hunters Point,-122.401456175,37.746230863,207,Watch,16,13,16,0.178,Flooding reported within 100 m on 13 past storm days (16 incidents).,False
+N-47401,Catch Basin Drain,Outer Richmond,-122.479466882,37.780190436,208,Watch,16,12,16,0.178,Flooding reported within 100 m on 12 past storm days (16 incidents).,False
+N-47700,Catch Basin Drain,Outer Richmond,-122.476251803,37.780337829,209,Watch,16,11,16,0.178,Flooding reported within 100 m on 11 past storm days (16 incidents).,False
+N-48603,Catch Basin Drain,Bernal Heights,-122.414986871,37.748110112,210,Watch,16,14,16,0.178,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
+N-54366,Catch Basin Drain,Mission,-122.418773383,37.772817336,211,Watch,16,14,16,0.178,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
+N-54674,Catch Basin Drain,Hayes Valley,-122.439199227,37.772996247,212,Watch,16,15,16,0.178,Flooding reported within 100 m on 15 past storm days (16 incidents).,False
+N-55112,Catch Basin Drain,Western Addition,-122.427510568,37.782936528,213,Watch,16,15,16,0.178,Flooding reported within 100 m on 15 past storm days (16 incidents).,False
+N-61319,Catch Basin Drain,Russian Hill,-122.414225549,37.799891471,214,Watch,16,13,16,0.178,Flooding reported within 100 m on 13 past storm days (16 incidents).,False
+N-67617,Catch Basin Drain,Inner Richmond,-122.458701948,37.777246682,215,Watch,16,14,16,0.178,Flooding reported within 100 m on 14 past storm days (16 incidents).,False
+N-311394,Catch Basin Drain,Tenderloin,-122.415006046,37.77952307,216,Watch,15,10,15,0.167,Flooding reported within 100 m on 10 past storm days (15 incidents).,False
+N-338002,Catch Basin Drain,Sunset/Parkside,-122.477942424,37.763457324,217,Watch,15,14,15,0.167,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
+N-341436,Catch Basin Drain,South of Market,-122.410488093,37.769893071,218,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-384281,Catch Basin Drain,Potrero Hill,-122.389341257,37.757817572,219,Watch,15,14,15,0.167,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
+N-403786,Catch Basin Drain,Financial District/South Beach,-122.39704892,37.788559293,220,Watch,15,11,15,0.167,Flooding reported within 100 m on 11 past storm days (15 incidents).,False
+N-43597,Catch Basin Drain,Mission,-122.41676714,37.758719968,221,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-45303,Catch Basin Drain,Tenderloin,-122.412322148,37.78294874,222,Watch,15,13,15,0.167,Flooding reported within 100 m on 13 past storm days (15 incidents).,False
+N-47024,Catch Basin Drain,Mission,-122.42336396,37.766421379,223,Watch,15,11,15,0.167,Flooding reported within 100 m on 11 past storm days (15 incidents).,False
+N-48386,Catch Basin Drain,Castro/Upper Market,-122.428357923,37.76215599,224,Watch,15,14,15,0.167,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
+N-51267,Catch Basin Drain,Mission,-122.425015298,37.751773843,225,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-51406,Catch Basin Drain,Marina,-122.42571453,37.799230539,226,Watch,29,21,15,0.167,Flooding reported within 100 m on 21 past storm days (29 incidents).,False
+N-51952,Catch Basin Drain,Sunset/Parkside,-122.509069453,37.760206074,227,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-58447,Catch Basin Drain,Pacific Heights,-122.425569659,37.790059015,228,Watch,15,11,15,0.167,Flooding reported within 100 m on 11 past storm days (15 incidents).,False
+N-58733,Catch Basin Drain,Presidio Heights,-122.458905064,37.783908164,229,Watch,15,13,15,0.167,Flooding reported within 100 m on 13 past storm days (15 incidents).,False
+N-60731,Catch Basin Drain,Financial District/South Beach,-122.4034203,37.803933045,230,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-61658,Catch Basin Drain,Mission,-122.414428277,37.771411586,231,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-62973,Catch Basin Drain,Mission,-122.4152634,37.753986779,232,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-65358,Catch Basin Drain,Mission Bay,-122.400751533,37.764961805,233,Watch,15,12,15,0.167,Flooding reported within 100 m on 12 past storm days (15 incidents).,False
+N-70378,Catch Basin Drain,Marina,-122.438884333,37.796728107,234,Watch,15,14,15,0.167,Flooding reported within 100 m on 14 past storm days (15 incidents).,False
+N-300665,Catch Basin Drain,Twin Peaks,-122.452071708,37.751264213,235,Watch,14,11,14,0.156,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
+N-313137,Catch Basin Drain,Potrero Hill,-122.389483285,37.761173601,236,Watch,14,13,14,0.156,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
+N-320167,Catch Basin Drain,South of Market,-122.40676751,37.780178306,237,Watch,14,13,14,0.156,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
+N-332895,Catch Basin Drain,Excelsior,-122.426550296,37.718499722,238,Watch,14,12,14,0.156,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
+N-389583,Catch Basin Drain,Marina,-122.432894435,37.798889122,239,Watch,14,13,14,0.156,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
+N-390219,Catch Basin Drain,Mission,-122.420377077,37.771012564,240,Watch,14,13,14,0.156,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
+N-394832,Catch Basin Drain,West of Twin Peaks,-122.474969368,37.734444046,241,Watch,14,14,14,0.156,Flooding reported within 100 m on 14 past storm days (14 incidents).,False
+N-414739,Storm Water Inlet Drain,Bayview Hunters Point,-122.37628223,37.730264768,242,Watch,14,12,14,0.156,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
+N-42995,Catch Basin Drain,Presidio Heights,-122.459356662,37.789249781,243,Watch,14,13,14,0.156,Flooding reported within 100 m on 13 past storm days (14 incidents).,False
+N-43304,Catch Basin Drain,Noe Valley,-122.438255945,37.749384939,244,Watch,14,11,14,0.156,Flooding reported within 100 m on 11 past storm days (14 incidents).,False
+N-43489,Catch Basin Drain,Mission,-122.421274656,37.76813093,245,Watch,14,12,14,0.156,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
+N-47523,Catch Basin Drain,Haight Ashbury,-122.443757825,37.770486627,246,Watch,15,10,14,0.156,Flooding reported within 100 m on 10 past storm days (15 incidents).,False
+N-47847,Catch Basin Drain,Noe Valley,-122.434345918,37.752950613,247,Watch,14,14,14,0.156,Flooding reported within 100 m on 14 past storm days (14 incidents).,False
+N-49178,Catch Basin Drain,West of Twin Peaks,-122.467332837,37.745546316,248,Watch,14,12,14,0.156,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
+N-49519,Catch Basin Drain,Bayview Hunters Point,-122.390223246,37.748728471,249,Watch,14,12,14,0.156,Flooding reported within 100 m on 12 past storm days (14 incidents).,False
+N-51509,Catch Basin Drain,Outer Richmond,-122.488833736,37.776027476,250,Watch,14,12,14,0.156,Flooding reported within 100 m on 12 past storm days (14 incidents).,False

@@ -1,5 +1,5 @@
 {
-  "headline": "On Nov 18, 2026, 76% of our top 25 drains were within 100 m of a flood report; together they covered 7% of all flood incidents (random drains: 22% and 1%).",
+  "headline": "On Nov 18, 2026, 76% of the 25 drains DrainGuard picked beforehand were within 100 m of a flood report; together they covered 7% of all flood incidents (random drains: 22% and 1%).",
   "hit_rate": 0.76,
   "coverage": 0.0666,
   "random_hit_rate": 0.2185,
@@ -10,6 +10,9 @@
   "train_incidents": 11718,
   "train_last_date": "2026-11-16",
   "test_incidents": 751,
+  "ranking_storm_days": 186,
+  "ranking_incidents": 12788,
+  "ranking_last_date": "2026-12-03",
   "reports_downloaded": 33714,
   "drains": 23900,
   "drains_in_flood_zone": 1187

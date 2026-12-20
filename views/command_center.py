@@ -6,7 +6,7 @@ from src.build_data import RefreshBusy, refresh
 from src.data import (DONE_STATUSES, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days, drains_with_status,
                       last_updated_text, load_results, load_table, load_volunteers, log_status, neighborhoods_geojson,
                       round_start, visible_on_maps)
-from src.results import COVERAGE_MEANING, HIT_MEANING
+from src.results import COVERAGE_MEANING, HIT_MEANING, day
 from src.store import backend
 from src.maps import BASEMAPS, drain_map
 from src.weather import current_storm
@@ -187,7 +187,8 @@ We pick the {len(drains)} that together sit closest to the most past flooding, u
 <li><b>Report.</b> Blocked drains go to SF 311 so the city can clear them before the rain.</li>
 </ol>
 <p class="dg-label">Does it work?</p>
-<p class="dg-muted">We picked 25 drains using only data from before the Nov 18, 2026 storm, then checked them against that day's reports.</p>
+<p class="dg-muted">We picked 25 drains using only data from before the Nov 18, 2026 storm, then checked them against that day's reports.
+Today's list also learns from that storm and later ones, so it is newer than the list we tested.</p>
 <div class="dg-kpis">
 <div><span class="dg-big">{summary['hit_rate']:.0%}</span><b>Hit rate</b><span>random drains: {summary['random_hit_rate']:.0%}</span></div>
 <div><span class="dg-big">{summary['coverage']:.0%}</span><b>Coverage</b><span>random drains: {summary['random_coverage']:.0%}</span></div>
@@ -209,7 +210,7 @@ Most reports are far from any 25 drains, so coverage stays low. Results for seve
                        "drainguard_route_sheet.csv", "text/csv", icon=":material/download:", use_container_width=True)
     with st.expander("About this data", icon=":material/info:"):
         st.caption(f"Ranked from real SF data: {summary['reports_downloaded']:,} flood reports, {summary['drains']:,} drains, "
-                   f"{summary['storm_days_used']} past storm days (data before Nov 18 only). {last_updated_text()}.")
+                   f"{summary['ranking_storm_days']} storm days through {day(summary['ranking_last_date'])}. {last_updated_text()}.")
         if st.button("Refresh data", icon=":material/cloud_download:", use_container_width=True,
                      help="Download the latest 311 reports and drains from DataSF and rebuild the ranking. "
                           "Lasts until the app restarts; run python -m src.build_data and commit to keep it."):

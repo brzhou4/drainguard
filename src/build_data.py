@@ -78,7 +78,8 @@ def write_outputs(reports, inlets, flood_zone, downloaded, out_dir=PROCESSED):
             "data_last_updated": downloaded, "latest_report_date": f"{reports['date'].max():%Y-%m-%d}",
             "storm_days_used": sum(d < live.TEST_START for d in storm_days), "train_incidents": len(train),
             "train_last_date": f"{train['date'].max():%Y-%m-%d}", "test_incidents": int(top["test_incidents"]),
-            "reports_downloaded": len(reports), "drains": len(inlets), "drains_in_flood_zone": int(in_zone.sum())}
+            "ranking_storm_days": len(storm_days), "ranking_incidents": len(inc),
+            "ranking_last_date": f"{inc['date'].max():%Y-%m-%d}", "reports_downloaded": len(reports), "drains": len(inlets), "drains_in_flood_zone": int(in_zone.sum())}
     info = {"headline": headline(info), **info}
 
     shown = inc[inc["date"].between(live.TEST_START, live.TEST_END, inclusive="left")]  # map layer

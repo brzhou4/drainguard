@@ -16,7 +16,7 @@ for col, name, key, meaning in [(h, "Hit rate, top 25 drains", "hit_rate", HIT_M
         st.metric(name, f"{s[key]:.0%}")
         st.markdown(f"Random drains: **{s['random_' + key]:.0%}**  \nThis is {meaning}.")
 st.caption(f"{last_updated_text()}. {s['reports_downloaded']:,} flood / clogged-drain reports and {s['drains']:,} drains "
-           f"from DataSF. Trained on {s['train_incidents']:,} incidents from "
+           f"from DataSF. This test trained on {s['train_incidents']:,} incidents from "
            f"{s['storm_days_used']} storm days (last training day {s['train_last_date']}); "
            f"tested on {s['test_incidents']:,} incidents from Nov 18, 2026.")
 
@@ -60,7 +60,10 @@ st.markdown(
     "4. Score the picks on the test date against random drains, the drains with the most past reports, and SFPUC's "
     "100-year flood zone.\n\n"
     "This is a ranking from past reports, not a trained prediction model. It does not use rain, elevation, pipes or drain "
-    "condition. The list in the app uses reports from before Nov 18, 2026 only, the same picks tested above.")
+    "condition.\n\n"
+    f"**Today's list also learns from Nov 18, 2026 and later storms** ({s['ranking_incidents']:,} incidents from "
+    f"{s['ranking_storm_days']} storm days, through {day(s['ranking_last_date'])}). The method is the one tested above, but the "
+    "drains are not the same, so today's list has no score until the next big storm.")
 
 st.subheader("Limits")
 st.markdown(

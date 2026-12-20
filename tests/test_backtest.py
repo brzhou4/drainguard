@@ -64,11 +64,28 @@ def test_biggest_storms_by_report_count_breaks_ties_by_flood_only_reports():
     assert pd.Timestamp("2023-01-01") not in backtest.biggest_storms(reports, 10, skip=["2023-01-01"])
 
 
-def test_deployed_ranking_is_the_tested_ranking(city, monkeypatch):
-    monkeypatch.setattr(live, "TEST_START", DATE)
+def test_live_ranking_uses_the_tested_method(city):
+    """Given only what was known before the storm, the live code picks exactly the drains the backtest scored."""
+    reports, inlets = city
+    ranked = live.rank_drains(reports[reports["date"] < DATE], inlets)
+    picks = backtest.drainguard_picks(reports, inlets, DATE, live.N_RANKED)
+    assert list(ranked["asset_id"]) == list(inlets["asset_id"].iloc[picks])
+
+
+def test_live_ranking_learns_from_the_latest_storm(city, monkeypatch):
+    monkeypatch.setattr(live, "TEST_START", DATE)  # the main test storm must not be a cutoff for the live list
     ranked = live.rank_drains(*city)
-    picks = backtest.drainguard_picks(*city, DATE, live.N_RANKED)
-    assert list(ranked["asset_id"]) == list(city[1]["asset_id"].iloc[picks])
+    assert "Hood 2" in set(ranked["neighborhood"])  # site 2 flooded only in the last storm
+    cells = live.flood_risk_cells(*city, ranked)
+    assert cells["n_days"].iloc[0] == 3  # all three storm days, not just the first two
+
+
+def test_results_json_separates_the_live_list_from_the_test():
+    from src.data import load_results
+    r = load_results()
+    assert r["train_last_date"] < "2026-11-18" <= r["ranking_last_date"]
+    assert r["ranking_incidents"] > r["train_incidents"] + r["test_incidents"]
+    assert r["ranking_storm_days"] > r["storm_days_used"]
 
 
 def test_committed_backtest_has_every_storm_and_matches_the_headline():

@@ -122,9 +122,9 @@ def pick_drains(train, inlets, k):
 
 
 def rank_drains(reports, inlets):
-    """The top N_RANKED drains, using only incidents before TEST_START."""
-    inc, _ = to_incidents(reports)
-    train = inc[inc["date"] < TEST_START].reset_index(drop=True)
+    """The top N_RANKED drains for the next storm, learning from every storm in `reports`.
+    The backtest (src/backtest.py) uses the same picking code but only incidents from before each test date."""
+    train, _ = to_incidents(reports)
     picks, gains, past = pick_drains(train, inlets, N_RANKED)
     ranked = inlets.iloc[picks].copy().reset_index(drop=True)
     near = cKDTree(to_xy(train["lat"], train["lon"])).query_ball_point(to_xy(ranked["lat"], ranked["lon"]), r=RADIUS_M)
@@ -145,10 +145,9 @@ CELL_M = 250
 
 def flood_risk_cells(reports, inlets, ranked):
     """~250 m squares (only where mapped drains exist). Flood risk % = share of past storm days
-    (before Nov 18) with at least one flood incident in the square."""
+    with at least one flood incident in the square."""
     inc, storm_days = to_incidents(reports)
-    train = inc[inc["date"] < TEST_START]
-    n_days = max(1, sum(1 for d in storm_days if d < TEST_START))
+    train, n_days = inc, max(1, len(storm_days))
     cos = np.cos(np.radians(LAT0))
 
     def cell_ids(lat, lon):

@@ -10,7 +10,7 @@ COVERAGE_MEANING = "the share of all that day's reports that were within 100 m o
 
 def headline(r):
     """Both metrics in one sentence, from results.json."""
-    return (f"On Nov 18, 2026, {r['hit_rate']:.0%} of our top 25 drains were within 100 m of a flood report; together "
+    return (f"On Nov 18, 2026, {r['hit_rate']:.0%} of the 25 drains DrainGuard picked beforehand were within 100 m of a flood report; together "
             f"they covered {r['coverage']:.0%} of all flood incidents "
             f"(random drains: {r['random_hit_rate']:.0%} and {r['random_coverage']:.0%}).")
 

@@ -169,7 +169,7 @@ docs/                  # build plan + app plan, flood_calculator.md, accessibili
 - Seven storms is a small sample, and we use today's drain map for all of them.
 - The drain map is incomplete and has no clog or pipe data.
 - The ranking uses past reports only, so it misses new problem spots.
-- The list in the app uses reports from before Nov 18, 2026, the same picks that were tested. It has not learned from the Nov 18 storm yet.
+- The list in the app learns from every storm in the data, including Nov 18, 2026. The method is the one tested above, but the drains differ, so today's list has no score until the next big storm. The test results always use only data from before each storm.
 
 Flood calculator limits:
 - It is a 30 m surface model, not SFPUC's sewer model. The pipe network is not public, so each drain's intake is an estimate by inlet type and the pipes are assumed to carry SFPUC's 5-year, 3-hour design storm (1.24 in, about 10.5 mm/h).

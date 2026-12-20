@@ -141,3 +141,10 @@ def test_city_form_loads_only_when_asked():
     assert not at.get("iframe")
     at.toggle(key="show_form").set_value(True).run()
     assert at.get("iframe")
+
+
+@pytest.mark.parametrize("page", [PAGES[0], PAGES[2]])
+def test_pages_say_the_live_list_is_newer_than_the_tested_one(page):
+    text = text_of(open_page(page))
+    assert "Today's list also learns from" in text
+    assert "same picks" not in text
