@@ -1,14 +1,16 @@
 """Startup reads only precomputed files, never the network, and never shows placeholder drains."""
 import socket
 
+import pandas as pd
 import pytest
 
-from src import build_data, data
+from src import build_data, data, live
 
 
 @pytest.fixture
 def processed(tmp_path, monkeypatch, city):
     monkeypatch.setattr(data, "PROCESSED", tmp_path)
+    monkeypatch.setattr(live, "TEST_START", pd.Timestamp("2022-03-12"))  # the last storm in the small test city
     build_data.write_outputs(*city, downloaded="2026-12-20", out_dir=tmp_path)
     return tmp_path
 
@@ -45,7 +47,6 @@ def test_missing_file_raises_instead_of_placeholder(processed, name):
 
 @pytest.mark.parametrize("column,value", [("is_fake", True), ("asset_id", "FAKE-1001")])
 def test_fake_rows_are_refused(processed, column, value):
-    import pandas as pd
     d = pd.read_csv(processed / "drain_scores.csv").astype({"asset_id": object})
     d.loc[0, column] = value
     d.to_csv(processed / "drain_scores.csv", index=False)

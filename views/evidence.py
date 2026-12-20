@@ -11,15 +11,11 @@ s = load_results()
 st.caption(f"{last_updated_text()}. {s['reports_downloaded']:,} flood / clogged-drain reports and {s['drains']:,} drains "
            f"from DataSF. Trained on {s['train_incidents']:,} incidents from "
            f"{s['storm_days_used']} storm days (last training day {s['train_last_date']}); "
-           f"tested on {s['test_incidents']:,} incidents from Nov 18-19, 2026.")
+           f"tested on {s['test_incidents']:,} incidents from Nov 18, 2026.")
 
 st.subheader("Results: how many of our drains were real Nov 18 flood spots?")
 st.write("Hit rate = the share of our top drains that had a real flood report within 100 m on Nov 18.")
-res = load_table("results_table.csv")
-keep = {"K drains": "Top drains checked",
-        "Hit rate: DrainGuard drains at a Nov 18 flood spot": "DrainGuard hit rate",
-        "Hit rate: random drains": "Random drains hit rate"}
-st.dataframe(res[list(keep)].rename(columns=keep), hide_index=True, use_container_width=True)
+st.dataframe(load_table("results_table.csv"), hide_index=True, use_container_width=True)
 
 for title, fname in [("Checks", "checks.md"), ("Limits", "limits.md")]:
     st.subheader(title)

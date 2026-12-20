@@ -1,11 +1,15 @@
 {
   "headline": "76% hit",
+  "hit_rate": 0.76,
+  "coverage": 0.0666,
+  "random_hit_rate": 0.2185,
+  "random_coverage": 0.0114,
   "data_last_updated": "2026-12-20",
   "latest_report_date": "2026-12-18",
   "storm_days_used": 177,
   "train_incidents": 11718,
-  "test_incidents": 831,
+  "train_last_date": "2026-11-16",
+  "test_incidents": 751,
   "reports_downloaded": 33714,
-  "drains": 23900,
-  "train_last_date": "2026-11-16"
+  "drains": 23900
 }

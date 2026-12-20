@@ -14,12 +14,13 @@ from datetime import datetime
 
 import pandas as pd
 
-from src import live
+from src import backtest, live
 from src.data import PROCESSED, ROOT, TZ
 
 RAW = ROOT / "data" / "raw"
 OUTPUTS = ["drain_scores.csv", "all_drains.csv", "flood_risk_cells.csv", "nov18_incidents.csv",
-           "results_table.csv", "results.json"]  # results.json last: it carries the "last updated" stamp
+           "backtest.csv", "results_table.csv", "results.json"]  # results.json last: it carries the "last updated" stamp
+METHODS = {"drainguard": "DrainGuard", "random": "Random drains", "past_reports": "Most past reports"}
 REFRESH_EVERY_MIN = 60  # the Refresh button is public, so limit how often it can hit DataSF
 
 _lock = threading.Lock()
@@ -49,21 +50,37 @@ def load_raw():
     return reports, inlets, json.loads((RAW / "snapshot.json").read_text())["downloaded"]
 
 
+def results_table(rows):
+    """Backtest rows for one storm, as readable percentages."""
+    out = pd.DataFrame({"Top drains checked": rows["k"]})
+    for key, name in METHODS.items():
+        for metric in ("hit_rate", "coverage"):
+            out[f"{name} {metric.replace('_', ' ')}"] = (rows[f"{key}_{metric}"] * 100).round(1).astype(str) + "%"
+    return out
+
+
 def write_outputs(reports, inlets, downloaded, out_dir=PROCESSED):
     """Run the pipeline, then swap all files in. Returns the results.json dict."""
-    ranked, all_inlets, results, summary, test, cells = live.analyze(reports, inlets)
+    ranked = live.rank_drains(reports, inlets)
     if ranked.empty:
         raise ValueError("The pipeline ranked no drains; keeping the old files.")
-    pct = results.copy()
-    for c in pct.columns[1:]:
-        pct[c] = (pct[c] * 100).round(1).astype(str) + "%"
-    k25 = results[results["K drains"] == 25] if len(results) else results
-    hit = "Hit rate: DrainGuard drains at a Nov 18 flood spot"
-    info = {"headline": f"{k25.iloc[0][hit]:.0%} hit" if len(k25) else "no Nov 18 data",
-            "data_last_updated": downloaded, "latest_report_date": str(reports["date"].max().date()), **summary}
+    tests = backtest.run_all(reports, inlets)
+    nov18 = tests[tests["storm_date"] == f"{live.TEST_START:%Y-%m-%d}"]
+    top = nov18[nov18["k"] == 25].iloc[0]
+    inc, storm_days = live.to_incidents(reports)
+    train = inc[inc["date"] < live.TEST_START]
+    info = {"headline": f"{top['drainguard_hit_rate']:.0%} hit",
+            "hit_rate": float(top["drainguard_hit_rate"]), "coverage": float(top["drainguard_coverage"]),
+            "random_hit_rate": float(top["random_hit_rate"]), "random_coverage": float(top["random_coverage"]),
+            "data_last_updated": downloaded, "latest_report_date": f"{reports['date'].max():%Y-%m-%d}",
+            "storm_days_used": sum(d < live.TEST_START for d in storm_days), "train_incidents": len(train),
+            "train_last_date": f"{train['date'].max():%Y-%m-%d}", "test_incidents": int(top["test_incidents"]),
+            "reports_downloaded": len(reports), "drains": len(inlets)}
 
-    frames = {"drain_scores.csv": ranked, "all_drains.csv": all_inlets.round(6), "flood_risk_cells.csv": cells,
-              "nov18_incidents.csv": test, "results_table.csv": pct}
+    frames = {"drain_scores.csv": ranked, "all_drains.csv": inlets[["asset_id", "lat", "lon"]].round(6),
+              "flood_risk_cells.csv": live.flood_risk_cells(reports, inlets, ranked),
+              "nov18_incidents.csv": inc.loc[inc["date"].between(live.TEST_START, live.TEST_END, inclusive="left"), ["lat", "lon"]],
+              "backtest.csv": tests, "results_table.csv": results_table(nov18)}
     out_dir.mkdir(parents=True, exist_ok=True)
     texts = {name: df.to_csv(index=False) for name, df in frames.items()}
     texts["results.json"] = json.dumps(info, indent=2) + "\n"
