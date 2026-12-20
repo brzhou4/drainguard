@@ -13,6 +13,12 @@ STRINGS = {
               "Reporte las coladeras tapadas al 311.",
         "zh": "**只看不动手，然后报告。** 暴雨时绝不清理排水口，也不要踩进积水。堵塞的排水口请报告给 311。",
     },
+    "demo_banner": {
+        "en": "**Demo only.** Drain checks and volunteer data on this site are not saved. They reset when the app restarts.",
+        "es": "**Solo demostración.** Las revisiones de coladeras y los datos de voluntarios de este sitio no se guardan. "
+              "Se borran cuando la aplicación se reinicia.",
+        "zh": "**仅供演示。** 本网站上的排水口检查和志愿者数据不会保存，应用重启后会清空。",
+    },
     "title": {"en": "Check a drain near you", "es": "Revise una coladera cerca de usted", "zh": "检查您附近的排水口"},
     "i_am": {"en": "I am", "es": "Soy", "zh": "我是"},
     "new_volunteer": {"en": "New volunteer", "es": "Voluntario nuevo", "zh": "新志愿者"},
@@ -147,6 +153,8 @@ STRINGS = {
     "btn_clear": {"en": "Clear", "es": "Despejada", "zh": "通畅"},
     # Simple volunteer page: closest drain + 311 link
     "closest_title": {"en": "Closest drain to check", "es": "La coladera más cercana para revisar", "zh": "离您最近、需要检查的排水口"},
+    "map_text": {"en": "This box is the text version of the map below.", "es": "Este cuadro es la versión en texto del mapa de abajo.",
+                 "zh": "以上是下方地图的文字版。"},
     "walk_there": {"en": "Walk there (Google Maps)", "es": "Caminar hasta allí (Google Maps)", "zh": "步行前往（Google 地图）"},
     "where_help_short": {"en": "Share your location, type an address or cross streets, or tap the map to see the closest drain.",
                          "es": "Comparta su ubicación, escriba una dirección o un cruce de calles, o toque el mapa para ver la coladera más cercana.",
@@ -161,6 +169,8 @@ STRINGS = {
     "sewer_form_tips": {"en": "- Give the closest address or cross streets.\n- Say what you see (leaves, trash, standing water, smell).\n- Add a photo if you can, taken from the sidewalk.",
                         "es": "- Indique la dirección o el cruce de calles más cercano.\n- Diga lo que ve (hojas, basura, agua estancada, olor).\n- Agregue una foto si puede, tomada desde la banqueta.",
                         "zh": "- 填写最近的地址或路口。\n- 描述您看到的情况（树叶、垃圾、积水、异味）。\n- 如有可能，请在人行道上拍照并附上。"},
+    "sewer_form_show": {"en": "Show the city's form here", "es": "Mostrar aquí el formulario de la ciudad",
+                        "zh": "在此处显示市政府的表格"},
     "sewer_form_open": {"en": "Form not loading? Open it in a new tab", "es": "¿No carga el formulario? Ábralo en una pestaña nueva",
                         "zh": "表单无法加载？在新标签页中打开"},
     "report_311_help": {"en": "For an emergency, call 911. Never clear a drain or step into flood water during a storm.",

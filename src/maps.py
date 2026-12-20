@@ -99,6 +99,11 @@ def add_basemap(m, basemap):
                      max_native_zoom=b["max_native_zoom"], **extra).add_to(m)
 
 
+def ink(basemap):
+    """Color for outlines, paths and report dots: light on the dark map, navy on the light ones."""
+    return "#7DD3FC" if basemap == "Dark" else "#1F3A5F"
+
+
 def legend_html(dark=False):
     items = "".join(
         f'<div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;'
@@ -119,6 +124,7 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
               radius_m=None, focus=None, all_drains=None, basemap="Dark", cells=None, hoods=None,
               stops=None, height="540px"):
     """stops: optional DataFrame with lat, lon, stop (walking order) drawn as numbered pins + a path from `you`."""
+    line = ink(basemap)
     # Canvas only when drawing 24k gray dots; SVG otherwise (more reliable inside Streamlit).
     m = folium.Map(location=center or SF_CENTER, zoom_start=zoom, tiles=None,
                    prefer_canvas=all_drains is not None and len(all_drains) > 0, max_zoom=19,
@@ -138,10 +144,10 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
             if c is None:
                 continue
             diff = r.pct - avg
-            tip = (f'<div style="opacity:.7;font-size:12px">{r.neighborhood}</div>'
+            tip = (f'<div style="opacity:.75;font-size:12px">{r.neighborhood}</div>'
                    f'<div style="font-size:14px">{_swatch(c)}Flood risk: <b>{r.pct:.0f}%</b> '
-                   f'<span style="opacity:.6">({diff:+.0f} vs city)</span></div>'
-                   f'<div style="opacity:.6;font-size:12px">Flooded on {int(r.flood_days)} of {int(r.n_days)} past storm days'
+                   f'<span style="opacity:.75">({diff:+.0f} vs city)</span></div>'
+                   f'<div style="opacity:.75;font-size:12px">Flooded on {int(r.flood_days)} of {int(r.n_days)} past storm days'
                    + (f' · {int(r.ranked)} priority drain{"s" if r.ranked != 1 else ""}' if r.ranked else '') + '</div>')
             feats.append({"type": "Feature", "properties": {"tip": tip, "color": c},
                           "geometry": {"type": "Polygon", "coordinates": [[
@@ -164,7 +170,7 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
             n_u = int(counts.loc[name].get("Urgent", 0)) if counts is not None and name in counts.index else 0
             n_all = int(counts.loc[name].sum()) if counts is not None and name in counts.index else 0
             tip = (f'<div style="font-size:15px;font-weight:700">{name}</div>'
-                   f'<div style="opacity:.7;font-size:12px">{n_all} priority drain{"s" if n_all != 1 else ""} shown'
+                   f'<div style="opacity:.75;font-size:12px">{n_all} priority drain{"s" if n_all != 1 else ""} shown'
                    + (f' · {n_u} urgent' if n_u else '') + '</div>')
             feats.append({"type": "Feature", "properties": {"tip": tip}, "geometry": f["geometry"]})
             # label position: average of the largest ring's points
@@ -174,9 +180,9 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
             labels.append((name, sum(pt[1] for pt in ring) / len(ring), sum(pt[0] for pt in ring) / len(ring)))
         folium.GeoJson(
             {"type": "FeatureCollection", "features": feats}, name="Neighborhoods",
-            style_function=lambda f: {"fillColor": "#1F3A5F", "fillOpacity": 0, "color": "#1F3A5F",
+            style_function=lambda f: {"fillColor": line, "fillOpacity": 0, "color": line,
                                       "weight": 1, "opacity": 0.45},
-            highlight_function=lambda f: {"weight": 3, "color": "#1F3A5F", "dashArray": "6 4",
+            highlight_function=lambda f: {"weight": 3, "color": line, "dashArray": "6 4",
                                           "fillOpacity": 0.10, "opacity": 1},
             tooltip=folium.GeoJsonTooltip(fields=["tip"], labels=False, sticky=True, style=TIP_CSS),
         ).add_to(m)
@@ -200,9 +206,9 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
         inc = PROCESSED / "nov18_incidents.csv"
         if inc.exists():
             import pandas as pd
-            fg = folium.FeatureGroup(name="Nov 18 flood reports")
+            fg = folium.FeatureGroup(name="Nov 18-19 reports")
             for _, r in pd.read_csv(inc).iterrows():
-                folium.CircleMarker((r["lat"], r["lon"]), radius=2, color="#1F3A5F", fill=True,
+                folium.CircleMarker((r["lat"], r["lon"]), radius=2, color=line, fill=True,
                                     fill_opacity=0.6, weight=0).add_to(fg)
             fg.add_to(m)
 
@@ -219,10 +225,10 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
             color=CHECKED_COLOR if checked else "white", weight=3 if checked else 1, fill=True,
             fill_color="#0E0E10" if checked else color, fill_opacity=0.35 if checked else 0.95,
             tooltip=folium.Tooltip(
-                f'<div style="opacity:.7;font-size:12px">{r["neighborhood"]} · {r["asset_id"]}</div>'
+                f'<div style="opacity:.75;font-size:12px">{r["neighborhood"]} · {r["asset_id"]}</div>'
                 f'<div style="font-size:14px">{_swatch(color)}<b>#{int(r["rank"])} {r["tier"]}</b>'
-                f' <span style="opacity:.6">· {r.get("status", "Not checked")}</span></div>'
-                f'<div style="opacity:.6;font-size:12px;max-width:240px;white-space:normal">{r["reason"]}</div>',
+                f' <span style="opacity:.75">· {r.get("status", "Not checked")}</span></div>'
+                f'<div style="opacity:.75;font-size:12px;max-width:240px;white-space:normal">{r["reason"]}</div>',
                 style=TIP_CSS, sticky=True),
             popup=folium.Popup(f"<b>#{int(r['rank'])} {r['tier']}</b><br>{r['asset_id']}<br>"
                                f"{r['reason']}<br>Status: {r.get('status', 'Not checked')}", max_width=260),
@@ -245,7 +251,7 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
 
     if stops is not None and len(stops):
         path = ([list(you)] if you else []) + stops[["lat", "lon"]].values.tolist()
-        folium.PolyLine(path, color="#1F3A5F", weight=3, opacity=0.7, dash_array="6 6").add_to(m)
+        folium.PolyLine(path, color=line, weight=3, opacity=0.7, dash_array="6 6").add_to(m)
         for r in stops.itertuples():
             folium.Marker((float(r.lat), float(r.lon)), tooltip=f"Stop {int(r.stop)}", icon=folium.DivIcon(
                 icon_size=(26, 26), icon_anchor=(13, 13),
@@ -256,7 +262,7 @@ def drain_map(drains, show_heat=True, show_zone=False, show_nov18=False, center=
     if you:
         folium.Marker(you, tooltip="You", icon=folium.Icon(color="blue", icon="user")).add_to(m)
         if radius_m:
-            folium.Circle(you, radius=radius_m, color="#1F3A5F", weight=1, fill=False).add_to(m)
+            folium.Circle(you, radius=radius_m, color=line, weight=1, fill=False).add_to(m)
 
     m.get_root().html.add_child(folium.Element(legend_html(dark=basemap == "Dark")))
     # Only show neighborhood names when zoomed in enough that they don't pile up.

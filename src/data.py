@@ -1,6 +1,8 @@
-"""Load the drain rankings and read/write volunteer data (via src/store.py: Supabase or local CSVs)."""
+"""Load the precomputed drain rankings (written by src/build_data.py) and read/write volunteer data (via src/store.py: Supabase or local CSVs)."""
+import json
 import os
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -10,9 +12,6 @@ from src import store
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
-DRAINS_CSV = PROCESSED / "drain_scores.csv"
-RESULTS_CSV = PROCESSED / "results_table.csv"
-RESULTS_JSON = PROCESSED / "results.json"
 
 TZ = ZoneInfo("America/Los_Angeles")
 TIERS = ["Urgent", "High", "Watch"]
@@ -43,8 +42,8 @@ def sf311_description(drain):
     where = f", {hood}" if isinstance(hood, str) and hood.strip() else ""
     return (f"Blocked storm drain (catch basin) at {lat}, {lon}{where}. "
             f"Map: https://www.google.com/maps?q={lat},{lon} . "
-            f"Reported by a DrainGuard volunteer, drain ID {drain['asset_id']}. "
-            "This drain is on the flood-risk list; please clear it before the next storm.")
+            f"Found using DrainGuard, an independent student project. Drain ID {drain['asset_id']}. "
+            "Flooding was reported near this drain in past storms.")
 
 
 def sf311_location_label(drain):
@@ -114,60 +113,40 @@ def setting(name, default=""):
     return os.environ.get(name, default)
 
 
-def _live_run():
-    """Download + rank from public data once, cached for 6 hours on the server."""
-    import streamlit as st
-
-    @st.cache_data(ttl=6 * 3600, show_spinner="Downloading SF flood reports and storm drains (first load takes ~30 s)...")
-    def _run(code_version):  # code_version: re-run automatically when live.py changes
-        from src import live
-        return live.run()
-
-    import hashlib
-    version = hashlib.md5((ROOT / "src" / "live.py").read_bytes()).hexdigest()
-    return _run(version)
+class DataNotAvailable(Exception):
+    """A precomputed file is missing or isn't real data. Pages show this as an error, never placeholder drains."""
 
 
-def _write_live_outputs(results, summary, test_incidents):
-    import json
-    PROCESSED.mkdir(parents=True, exist_ok=True)
-    if len(results):
-        pct = results.copy()
-        for c in pct.columns[1:]:
-            pct[c] = (pct[c] * 100).round(1).astype(str) + "%"
-        pct.to_csv(RESULTS_CSV, index=False)
-        k25 = results[results["K drains"] == 25]
-        hit_col = "Hit rate: DrainGuard drains at a Nov 18 flood spot"
-        if len(k25) and hit_col in k25.columns:
-            headline = f"{k25.iloc[0][hit_col]:.0%} hit"
-            RESULTS_JSON.write_text(json.dumps({"headline": headline, **summary}))
-    else:
-        RESULTS_JSON.write_text(json.dumps({"headline": "no Nov 18 data", **summary}))
-    test_incidents.to_csv(PROCESSED / "nov18_incidents.csv", index=False)
+@lru_cache(maxsize=16)
+def _read_csv(path, mtime_ns):  # mtime_ns: re-read after "Refresh data" replaces the file
+    return pd.read_csv(path, dtype={"asset_id": str})
+
+
+def load_table(name):
+    """A precomputed CSV from data/processed/."""
+    path = PROCESSED / name
+    try:
+        return _read_csv(str(path), path.stat().st_mtime_ns).copy()
+    except (OSError, ValueError) as e:
+        raise DataNotAvailable(f"data/processed/{name} is missing or unreadable") from e
+
+
+def load_results():
+    """results.json: test results, counts and the "data last updated" date."""
+    try:
+        return json.loads((PROCESSED / "results.json").read_text())
+    except (OSError, ValueError) as e:
+        raise DataNotAvailable("data/processed/results.json is missing or unreadable") from e
 
 
 def load_all():
-    """Returns (ranked drains, all drains, source) where source is 'file', 'live' or 'fake'."""
-    empty = pd.DataFrame(columns=["asset_id", "lat", "lon"])
-    if DRAINS_CSV.exists():
-        d = pd.read_csv(DRAINS_CSV)
-        if "is_fake" in d.columns and not d["is_fake"].astype(str).str.lower().eq("true").all():
-            return d.sort_values("rank").reset_index(drop=True), empty, "file"
-    try:
-        ranked, inlets, results, summary, test, _cells = _live_run()
-        _write_live_outputs(results, summary, test)
-        return ranked, inlets, "live"
-    except Exception as e:  # network down etc.: fall back to the fake starter data
-        LAST_ERROR["live"] = repr(e)
-        if DRAINS_CSV.exists():
-            d = pd.read_csv(DRAINS_CSV)
-            d["is_fake"] = True
-            return d.sort_values("rank").reset_index(drop=True), empty, "fake"
-        return pd.DataFrame(columns=["asset_id", "lat", "lon", "neighborhood", "risk", "rank", "tier",
-                                     "reason", "is_fake"]), empty, "fake"
-
-
-LAST_ERROR = {}
+    """(ranked drains, all drains), read only from precomputed files: no network, no placeholder rows."""
+    d = load_table("drain_scores.csv")
+    fake = d["is_fake"].astype(str).str.lower().ne("false") | d["asset_id"].str.upper().str.startswith("FAKE")
+    if d.empty or fake.any():
+        raise DataNotAvailable("data/processed/drain_scores.csv does not hold real drains")
+    load_results()
+    return d.sort_values("rank").reset_index(drop=True), load_table("all_drains.csv")
 
 
 def load_drains():
@@ -178,33 +157,33 @@ def all_drains():
     return load_all()[1]
 
 
-def data_source():
-    return load_all()[2]
+def data_problem():
+    """Why the drain data can't be shown, or None if it is fine."""
+    try:
+        load_all()
+        return None
+    except DataNotAvailable as e:
+        return str(e)
+
+
+def last_updated_text():
+    """The stamp shown on every page."""
+    try:
+        day = datetime.strptime(load_results()["data_last_updated"], "%Y-%m-%d")
+        return f"Data last updated: {day:%B} {day.day}, {day.year}"
+    except (DataNotAvailable, KeyError, ValueError):
+        return "Data last updated: not available"
 
 
 def neighborhoods_geojson():
-    """SF's 41 Analysis Neighborhoods (DataSF j2bu-swwd), cached for a day. None if unavailable."""
-    import streamlit as st
-
-    @st.cache_data(ttl=24 * 3600, show_spinner=False)
-    def _get():
-        import requests
-        r = requests.get("https://data.sf.gov/resource/j2bu-swwd.geojson", params={"$limit": 100}, timeout=60)
-        r.raise_for_status()
-        return r.json()
-
-    try:
-        return _get()
-    except Exception:
-        return None
+    """SF's 41 Analysis Neighborhoods (DataSF j2bu-swwd, saved in data/processed/). None if the file is missing."""
+    path = ROOT / "data" / "processed" / "sf_neighborhoods.geojson"
+    return json.loads(path.read_text()) if path.exists() else None
 
 
 def flood_cells():
-    """Flood-risk % squares from the live run (empty if live data is unavailable)."""
-    try:
-        return _live_run()[5]
-    except Exception:
-        return pd.DataFrame()
+    """Flood-risk % squares."""
+    return load_table("flood_risk_cells.csv")
 
 
 def check_ttl_days():

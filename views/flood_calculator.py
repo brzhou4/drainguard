@@ -208,6 +208,7 @@ else:
             st.write(", ".join(str(w.get("neighborhood", w)) if isinstance(w, dict) else str(w) for w in worst))
 
     st.subheader("Deepest spots")
+    st.caption("This table is the text version of the map. The numbers above give the citywide totals.")
     hot = scn.hotspots
     if hot is None or hot.empty:
         st.write("No spots with 6 inches of water or more in this storm.")

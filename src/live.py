@@ -1,14 +1,13 @@
-"""Rank SF storm drains from real public data (runs on app start, cached).
+"""Rank SF storm drains from real public data. Run offline by src/build_data.py, never at page load.
 
-Method (history + greedy coverage, a baseline until the full model is ready):
+Method (past incidents + greedy coverage):
 1. Download every 311 flood / clogged-drain report and every mapped storm drain.
 2. Storm day = a day with >= 25 flood reports citywide. Keep reports on storm days.
 3. Merge reports on the same day within ~30 m into one incident (duplicate removal).
 4. Use only incidents BEFORE 2026-11-18 to pick drains (no leakage).
 5. Greedy maximum coverage: pick drains one at a time, each covering the most
    not-yet-covered past incidents within 100 m. Rank 1-25 Urgent, 26-100 High, 101-250 Watch.
-6. Test: share of Nov 18-19 incidents within 100 m of the top K drains, vs. random drains
-   and vs. ranking drains by raw past-incident count.
+6. Test: src/backtest.py scores the same picking code on Nov 18 and on earlier storms.
 """
 import heapq
 
@@ -19,7 +18,7 @@ from scipy.spatial import cKDTree
 
 BASE = "https://data.sf.gov/resource"
 TEST_START = pd.Timestamp("2026-11-18")
-TEST_END = pd.Timestamp("2026-11-20")          # Nov 18-19
+TEST_END = pd.Timestamp("2026-11-20")          # the map layer shows Nov 18-19
 RADIUS_M = 100
 STORM_DAY_MIN_REPORTS = 25
 N_RANKED = 250
@@ -113,73 +112,32 @@ def greedy_cover(cov_lists, n_items, k):
     return picks, gains
 
 
-def recall_at_k(inlet_xy, test_tree, n_test, idx):
-    if n_test == 0 or len(idx) == 0:
-        return float("nan")
-    hits = set()
-    for lst in test_tree.query_ball_point(inlet_xy[idx], r=RADIUS_M):
-        hits.update(lst)
-    return len(hits) / n_test
+def pick_drains(train, inlets, k):
+    """The deployed picking method, also used by every backtest.
+    Returns (picked rows, new incidents each pick adds, past incidents within RADIUS_M of every drain)."""
+    tree = cKDTree(to_xy(train["lat"], train["lon"]))
+    cov = [np.asarray(c, int) for c in tree.query_ball_point(to_xy(inlets["lat"], inlets["lon"]), r=RADIUS_M)]
+    picks, gains = greedy_cover(cov, len(train), k)
+    return picks, gains, np.array([len(c) for c in cov])
 
 
-def rank_drains(reports, inlets, seed=0):
-    inc, storm_days = to_incidents(reports)
-    train = inc[inc["date"] < TEST_START].reset_index(drop=True)
-    test = inc[(inc["date"] >= TEST_START) & (inc["date"] < TEST_END)].reset_index(drop=True)
-    assert train["date"].max() < TEST_START, "leakage: training data includes the test storm"
-
-    inlet_xy = to_xy(inlets["lat"], inlets["lon"])
-    train_xy = to_xy(train["lat"], train["lon"])
-    cov = [np.asarray(c, int) for c in cKDTree(train_xy).query_ball_point(inlet_xy, r=RADIUS_M)]
-
-    # Per-drain history: past incidents nearby and distinct storm days with flooding nearby.
-    train_dates = train["date"].to_numpy()
-    total = np.array([len(c) for c in cov])
-    days = np.array([len(set(train_dates[c])) if len(c) else 0 for c in cov])
-
-    picks, gains = greedy_cover(cov, len(train), N_RANKED)
+def rank_drains(reports, inlets):
+    """The top N_RANKED drains for the next storm, learning from every storm in `reports`.
+    The backtest (src/backtest.py) uses the same picking code but only incidents from before each test date."""
+    train, _ = to_incidents(reports)
+    picks, gains, past = pick_drains(train, inlets, N_RANKED)
     ranked = inlets.iloc[picks].copy().reset_index(drop=True)
+    near = cKDTree(to_xy(train["lat"], train["lon"])).query_ball_point(to_xy(ranked["lat"], ranked["lon"]), r=RADIUS_M)
     ranked["rank"] = np.arange(1, len(ranked) + 1)
     ranked["tier"] = np.where(ranked["rank"] <= 25, "Urgent", np.where(ranked["rank"] <= 100, "High", "Watch"))
-    ranked["past_incidents"] = total[picks]
-    ranked["storm_days"] = days[picks]
+    ranked["past_incidents"] = past[picks]
+    ranked["storm_days"] = [train["date"].iloc[c].nunique() for c in near]
     ranked["new_coverage"] = gains
     ranked["risk"] = (ranked["new_coverage"] / max(gains[0], 1)).round(3) if gains else 0
     ranked["reason"] = [f"Flooding reported within {RADIUS_M} m on {d} past storm days ({t} incidents)."
                         for d, t in zip(ranked["storm_days"], ranked["past_incidents"])]
     ranked["is_fake"] = False
-
-    # ---- Test on the Nov 18-19 storm ----
-    rows = []
-    if len(test):
-        test_tree = cKDTree(to_xy(test["lat"], test["lon"]))
-        rng = np.random.default_rng(seed)
-        by_count = np.argsort(-total, kind="stable")
-        def hit_rate(idx):  # share of chosen drains with >= 1 Nov 18 incident within RADIUS_M
-            if len(idx) == 0:
-                return float("nan")
-            return float(np.mean([len(l) > 0 for l in test_tree.query_ball_point(inlet_xy[idx], r=RADIUS_M)]))
-
-        for k in (25, 50, 100, 250):
-            rand_idx = [rng.choice(len(inlets), k, replace=False) for _ in range(100)]
-            rand = [recall_at_k(inlet_xy, test_tree, len(test), i) for i in rand_idx]
-            rows.append({
-                "K drains": k,
-                "DrainGuard (greedy coverage)": recall_at_k(inlet_xy, test_tree, len(test), np.array(picks[:k])),
-                "Most past reports (no greedy)": recall_at_k(inlet_xy, test_tree, len(test), by_count[:k]),
-                "Random drains (mean of 100)": float(np.mean(rand)),
-                "Random 95th percentile": float(np.percentile(rand, 95)),
-                "Hit rate: DrainGuard drains at a Nov 18 flood spot": hit_rate(np.array(picks[:k])),
-                "Hit rate: random drains": float(np.mean([hit_rate(i) for i in rand_idx[:20]])),
-            })
-    results = pd.DataFrame(rows)
-    summary = {
-        "storm_days_used": int(sum(1 for d in storm_days if d < TEST_START)),
-        "train_incidents": int(len(train)), "test_incidents": int(len(test)),
-        "reports_downloaded": int(len(reports)), "drains": int(len(inlets)),
-        "train_last_date": str(train["date"].max().date()) if len(train) else "",
-    }
-    return ranked, results, summary, test
+    return ranked
 
 
 CELL_M = 250
@@ -187,10 +145,9 @@ CELL_M = 250
 
 def flood_risk_cells(reports, inlets, ranked):
     """~250 m squares (only where mapped drains exist). Flood risk % = share of past storm days
-    (before Nov 18) with at least one flood incident in the square."""
+    with at least one flood incident in the square."""
     inc, storm_days = to_incidents(reports)
-    train = inc[inc["date"] < TEST_START]
-    n_days = max(1, sum(1 for d in storm_days if d < TEST_START))
+    train, n_days = inc, max(1, len(storm_days))
     cos = np.cos(np.radians(LAT0))
 
     def cell_ids(lat, lon):
@@ -223,12 +180,3 @@ def flood_risk_cells(reports, inlets, ranked):
     cells["lat1"] = (cells["cy"] + 1) * CELL_M / 110540
     cells["n_days"] = n_days
     return cells
-
-
-def run():
-    """Download everything and rank. Returns (ranked, all_inlets, results, summary, test_incidents, cells)."""
-    reports = fetch_reports()
-    inlets = fetch_inlets()
-    ranked, results, summary, test = rank_drains(reports, inlets)
-    cells = flood_risk_cells(reports, inlets, ranked)
-    return ranked, inlets[["asset_id", "lat", "lon"]], results, summary, test[["lat", "lon"]], cells

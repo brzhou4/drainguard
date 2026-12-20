@@ -10,6 +10,7 @@ from src.data import DONE_STATUSES, drains_with_status
 from src.geo import geocode_sf, in_sf, nearest_drains, walking_order, walking_route_url
 from src.i18n import LANGS, t
 from src.maps import drain_map
+from src.store import backend
 
 SFPUC_SEWER_FORM_URL = "https://sanfrancisco.form.us.empro.verintcloudservices.com/form/auto/puc_sewer"
 
@@ -36,6 +37,8 @@ def T(key, **kw):
 
 st.warning(T("safety_banner"), icon=":material/warning:")
 st.title(T("title"))
+if backend() != "supabase":
+    st.info(T("demo_banner"), icon=":material/info:")
 
 # ---------- Where are you? Share location, type an address, or tap the map ----------
 spot = st.session_state.get("spot")  # (lat, lon, label) once set
@@ -86,11 +89,17 @@ if spot:
 if closest is not None:
     st.subheader(T("closest_title"))
     tier = T(f"tier_{closest['tier']}")
-    st.markdown(f"**{tier.upper()} · #{int(closest['rank'])}** · "
+    st.markdown(f"**{tier.upper()} · #{int(closest['rank'])}** · {closest['neighborhood']} · "
                 + T("card_dist", m=int(closest["distance_m"]), mins=int(closest["walk_min"])))
     st.caption(closest["reason"])
-    st.link_button(T("walk_there"), walking_route_url((spot[0], spot[1]), [(closest["lat"], closest["lon"])]),
-                   type="primary", icon=":material/directions_walk:", use_container_width=True)
+    st.caption(T("map_text"))
+    # Adult check: no walking directions until the volunteer says they are an adult or will bring one.
+    age = st.radio(T("age_q"), ["age_adult", "age_minor"], index=None, format_func=T, key="age")
+    if age == "age_minor":
+        st.info(T("minor_reminder"), icon=":material/escalator_warning:")
+    if age:
+        st.link_button(T("walk_there"), walking_route_url((spot[0], spot[1]), [(closest["lat"], closest["lon"])]),
+                       type="primary", icon=":material/directions_walk:", use_container_width=True)
     mid = ((spot[0] + closest["lat"]) / 2, (spot[1] + closest["lon"]) / 2)
     d = float(closest["distance_m"])
     zoom = 17 if d < 250 else 16 if d < 600 else 15 if d < 1200 else 14 if d < 2500 else 13
@@ -122,8 +131,10 @@ st.divider()
 st.subheader(T("sewer_form_title"))
 st.write(T("sewer_form_intro"))
 st.markdown(T("sewer_form_tips"))
+# Only on request: the form scrolls the page to itself while it loads, which would hide the safety warning at the top.
 # The city form has a see-through background; give it white so its dark text stays readable on the dark theme.
-st.markdown(f'<style>iframe[src="{SFPUC_SEWER_FORM_URL}"]{{background:#FFFFFF;border-radius:12px}}</style>', unsafe_allow_html=True)
-st.iframe(SFPUC_SEWER_FORM_URL, height=900)
+if st.toggle(T("sewer_form_show"), key="show_form"):
+    st.markdown(f'<style>iframe[src="{SFPUC_SEWER_FORM_URL}"]{{background:#FFFFFF;border-radius:12px}}</style>', unsafe_allow_html=True)
+    st.iframe(SFPUC_SEWER_FORM_URL, height=900, alt=T("sewer_form_title"))
 st.link_button(T("sewer_form_open"), SFPUC_SEWER_FORM_URL, icon=":material/open_in_new:", use_container_width=True)
 st.caption(T("report_311_help"))
