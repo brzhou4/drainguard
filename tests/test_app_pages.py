@@ -62,3 +62,20 @@ def test_slow_forecast_does_not_block_the_page(monkeypatch):
     storm = weather.current_storm()
     assert time.time() - t < 1
     assert storm["level"] == "loading"
+
+
+def test_both_metrics_and_their_meaning_are_on_command_center_and_evidence():
+    r = data.load_results()
+    for page in (PAGES[0], PAGES[2]):
+        text = text_of(open_page(page)).lower()
+        for part in ("hit rate", "coverage", "random", f"{r['hit_rate']:.0%}", f"{r['coverage']:.0%}",
+                     f"{r['random_hit_rate']:.0%}", f"{r['random_coverage']:.0%}", "share of"):
+            assert part in text, (page, part)
+
+
+def test_evidence_shows_every_storm_the_average_and_the_worst():
+    at = open_page(PAGES[2])
+    shown = at.dataframe[0].value
+    assert len(shown) == 8  # 7 storms + average
+    assert "Average" in str(shown.iloc[-1].iloc[0])
+    assert "Worst storm" in text_of(at) and "Dec 11, 2014" in text_of(at)

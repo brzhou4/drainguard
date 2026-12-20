@@ -7,6 +7,7 @@ from src.build_data import RefreshBusy, refresh
 from src.data import (DONE_STATUSES, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days, drains_with_status,
                       last_updated_text, load_results, load_volunteers, log_status, neighborhoods_geojson,
                       round_start, setting, visible_on_maps)
+from src.results import COVERAGE_MEANING, HIT_MEANING
 from src.store import backend
 from src.maps import BASEMAPS, drain_map
 from src.weather import current_storm
@@ -32,6 +33,11 @@ ol.dg-steps{margin:4px 0 0 0!important;padding-left:20px!important}
 ol.dg-steps li{font-size:13px!important;color:#A1A1AA;line-height:1.5!important;margin:0 0 4px!important}
 ol.dg-steps b{color:#EDEDED}
 .dg-safety{font-size:13px!important;color:#FDE68A;background:#2A2410;border:1px solid #5C4A12;border-radius:8px;padding:8px 10px;margin:12px 0!important}
+.dg-muted b{color:#EDEDED}
+.dg-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.dg-kpis div{display:flex;flex-direction:column;background:#1A1A1D;border:1px solid #2E2E33;border-radius:12px;padding:8px 12px;font-size:13px;color:#A1A1AA}
+.dg-kpis b{color:#EDEDED}
+.dg-kpis .dg-big{font-size:32px!important;color:#EDEDED;margin:0!important}
 .dg-now{background:#1A1A1D;border:1px solid #2E2E33;border-radius:12px;padding:12px 14px;margin:4px 0 10px}
 .dg-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#A1A1AA;margin:4px 0}
 .dg-row b{color:#EDEDED;font-size:15px;white-space:nowrap}
@@ -74,7 +80,6 @@ def storm_alert():
 urgent = drains[drains["tier"] == "Urgent"]
 checked_urgent = int(urgent["status"].isin(DONE_STATUSES).sum())
 summary = load_results()
-result_text = summary["headline"]
 
 stats_col, center_col, list_col = st.columns([1.0, 2.75, 1.3], gap="medium")
 
@@ -176,8 +181,13 @@ We rank every one by how likely it is to need checking, using years of 311 flood
 <li><b>Report.</b> Blocked drains go to SF 311 so the city can clear them before the rain.</li>
 </ol>
 <p class="dg-label">Does it work?</p>
-<p class="dg-muted">We picked drains using only data from before the Nov 18, 2026 storm. <b style="color:#EDEDED">{result_text.replace(" hit", "")}</b>
-of our 25 Urgent drains turned out to be at a real flood spot, versus about 19% for random drains. Details on the Evidence page.</p>
+<p class="dg-muted">We picked 25 drains using only data from before the Nov 18, 2026 storm, then checked them against that day's reports.</p>
+<div class="dg-kpis">
+<div><span class="dg-big">{summary['hit_rate']:.0%}</span><b>Hit rate</b><span>random drains: {summary['random_hit_rate']:.0%}</span></div>
+<div><span class="dg-big">{summary['coverage']:.0%}</span><b>Coverage</b><span>random drains: {summary['random_coverage']:.0%}</span></div>
+</div>
+<p class="dg-muted"><b>Hit rate</b> is {HIT_MEANING}. <b>Coverage</b> is {COVERAGE_MEANING}.
+Most reports are far from any 25 drains, so coverage stays low. Results for seven storms, including weak ones, are on the Evidence page.</p>
 <p class="dg-safety">Look and report only. Never clear a drain during a storm or step into pooled water.</p>""",
                 unsafe_allow_html=True)
 

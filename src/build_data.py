@@ -16,11 +16,11 @@ import pandas as pd
 
 from src import backtest, live
 from src.data import PROCESSED, ROOT, TZ
+from src.results import METHODS, headline
 
 RAW = ROOT / "data" / "raw"
 OUTPUTS = ["drain_scores.csv", "all_drains.csv", "flood_risk_cells.csv", "nov18_incidents.csv",
            "backtest.csv", "results_table.csv", "results.json"]  # results.json last: it carries the "last updated" stamp
-METHODS = {"drainguard": "DrainGuard", "random": "Random drains", "past_reports": "Most past reports"}
 REFRESH_EVERY_MIN = 60  # the Refresh button is public, so limit how often it can hit DataSF
 
 _lock = threading.Lock()
@@ -69,13 +69,13 @@ def write_outputs(reports, inlets, downloaded, out_dir=PROCESSED):
     top = nov18[nov18["k"] == 25].iloc[0]
     inc, storm_days = live.to_incidents(reports)
     train = inc[inc["date"] < live.TEST_START]
-    info = {"headline": f"{top['drainguard_hit_rate']:.0%} hit",
-            "hit_rate": float(top["drainguard_hit_rate"]), "coverage": float(top["drainguard_coverage"]),
+    info = {"hit_rate": float(top["drainguard_hit_rate"]), "coverage": float(top["drainguard_coverage"]),
             "random_hit_rate": float(top["random_hit_rate"]), "random_coverage": float(top["random_coverage"]),
             "data_last_updated": downloaded, "latest_report_date": f"{reports['date'].max():%Y-%m-%d}",
             "storm_days_used": sum(d < live.TEST_START for d in storm_days), "train_incidents": len(train),
             "train_last_date": f"{train['date'].max():%Y-%m-%d}", "test_incidents": int(top["test_incidents"]),
             "reports_downloaded": len(reports), "drains": len(inlets)}
+    info = {"headline": headline(info), **info}
 
     frames = {"drain_scores.csv": ranked, "all_drains.csv": inlets[["asset_id", "lat", "lon"]].round(6),
               "flood_risk_cells.csv": live.flood_risk_cells(reports, inlets, ranked),
