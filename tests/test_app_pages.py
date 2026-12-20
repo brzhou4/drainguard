@@ -133,3 +133,11 @@ def test_walking_directions_need_the_age_answer_and_keep_the_safety_rules():
     at.radio(key="age").set_value("age_minor").run()
     assert walk_links(at)
     assert "bring your adult" in text_of(at)
+
+
+def test_city_form_loads_only_when_asked():
+    """The city's form scrolls the page to itself while loading, which hid the safety warning."""
+    at = open_page(PAGES[1])
+    assert not at.get("iframe")
+    at.toggle(key="show_form").set_value(True).run()
+    assert at.get("iframe")

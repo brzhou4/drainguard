@@ -19,6 +19,7 @@ Checked December 20, 2026 against WCAG 2.1 AA, on the dark theme, in the Claude 
 - Neighborhood outlines, walking paths and report dots were navy on a dark map. Now light blue there, still navy on light maps.
 - Filter pills and map styles wrap instead of being cut off.
 - The Command Center had no headings for screen readers. Its title and drain list now have heading roles, and the progress bar has a name.
+- The city's embedded sewer form scrolled the Volunteer page down past the safety warning as it loaded. It now loads only when asked for.
 - The selected drain shows its coordinates, and the closest-drain box names the neighborhood.
 
 ## Known gaps

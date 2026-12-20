@@ -169,6 +169,8 @@ STRINGS = {
     "sewer_form_tips": {"en": "- Give the closest address or cross streets.\n- Say what you see (leaves, trash, standing water, smell).\n- Add a photo if you can, taken from the sidewalk.",
                         "es": "- Indique la dirección o el cruce de calles más cercano.\n- Diga lo que ve (hojas, basura, agua estancada, olor).\n- Agregue una foto si puede, tomada desde la banqueta.",
                         "zh": "- 填写最近的地址或路口。\n- 描述您看到的情况（树叶、垃圾、积水、异味）。\n- 如有可能，请在人行道上拍照并附上。"},
+    "sewer_form_show": {"en": "Show the city's form here", "es": "Mostrar aquí el formulario de la ciudad",
+                        "zh": "在此处显示市政府的表格"},
     "sewer_form_open": {"en": "Form not loading? Open it in a new tab", "es": "¿No carga el formulario? Ábralo en una pestaña nueva",
                         "zh": "表单无法加载？在新标签页中打开"},
     "report_311_help": {"en": "For an emergency, call 911. Never clear a drain or step into flood water during a storm.",
