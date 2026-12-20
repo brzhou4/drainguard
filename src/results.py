@@ -2,7 +2,7 @@
 import pandas as pd
 
 METHODS = {"drainguard": "DrainGuard", "random": "Random drains", "past_reports": "Most past reports",
-           "flood_zone": "City flood zone, most past reports", "flood_zone_random": "City flood zone, random drains"}
+           "flood_zone": "City flood zone, ranked", "flood_zone_random": "City flood zone, random"}
 METRICS = {"hit_rate": "hit rate", "coverage": "coverage"}
 HIT_MEANING = "the share of the drains we picked that had a flood or clogged-drain report within 100 m that day"
 COVERAGE_MEANING = "the share of all that day's reports that were within 100 m of a drain we picked"
@@ -39,13 +39,12 @@ def day(date):
 
 
 def display_table(table, k):
-    """One row per storm plus the average, as text percentages."""
+    """One row per storm plus the average. Each cell is "hit rate / coverage", so every method fits on screen."""
     rows = table[table["k"] == k]
     out = pd.DataFrame({"Storm": [day(d) for d in rows["storm_date"]] + [f"Average of {len(rows)} storms"],
                         "Incidents that day": [f"{n:,}" for n in rows["test_incidents"]] + [""]})
     avg = averages(table, k)
     for m, name in METHODS.items():
-        for x, label in METRICS.items():
-            digits = 0 if x == "hit_rate" else 1
-            out[f"{name}: {label}"] = [f"{100 * v:.{digits}f}%" for v in [*rows[f"{m}_{x}"], avg[f"{m}_{x}"]]]
+        pairs = zip([*rows[f"{m}_hit_rate"], avg[f"{m}_hit_rate"]], [*rows[f"{m}_coverage"], avg[f"{m}_coverage"]])
+        out[name] = [f"{hit:.0%} / {cover:.1%}" for hit, cover in pairs]
     return out

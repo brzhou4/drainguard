@@ -25,6 +25,7 @@ n = tests["storm_date"].nunique()
 st.write(f"We repeated the test on the {n - 1} biggest storm days before Nov 18, 2026, by number of 311 reports. "
          "Each time, the picks used only reports from before that storm.")
 k = st.segmented_control("How many drains are picked", sorted(tests["k"].unique()), default=25, required=True, key="ev_k") or 25
+st.write("Each cell shows **hit rate / coverage**. \"City flood zone, ranked\" means the zone's drains with the most past reports.")
 st.dataframe(display_table(tests, k), hide_index=True, use_container_width=True)
 
 avg, low_hit, low_cov = averages(tests, k), worst(tests, k, "hit_rate"), worst(tests, k, "coverage")
@@ -41,8 +42,8 @@ st.markdown(
     f"**Most past reports** picks the {k} drains with the most past incidents within 100 m. DrainGuard beat it on hit rate "
     f"in {hit_w[0]} of {hit_w[1]} storms, and on coverage in {cov_w[0]} of {cov_w[1]}.\n\n"
     f"**City flood zone** picks only drains inside SFPUC's 100-Year Storm Flood Risk Zone ({s['drains_in_flood_zone']:,} of "
-    f"{s['drains']:,} mapped drains). Ranked by past reports, DrainGuard beat it on hit rate in {zone_hit[0]} of {zone_hit[1]} "
-    f"storms and on coverage in {zone_cov[0]} of {zone_cov[1]}. With random drains from the zone, DrainGuard won "
+    f"{s['drains']:,} mapped drains). When those drains are ranked by past reports, DrainGuard beat them on hit rate in {zone_hit[0]} of {zone_hit[1]} "
+    f"storms and on coverage in {zone_cov[0]} of {zone_cov[1]}. Against random drains from the zone, DrainGuard won "
     f"{alone_hit[0]} of {alone_hit[1]} on hit rate and {alone_cov[0]} of {alone_cov[1]} on coverage.\n\n"
     "We treat the ranked version as the main comparison: the map has no ranking of its own, so we give it the same report "
     "history DrainGuard uses. The zone map is from July 2022, so for earlier storms it has the benefit of hindsight.\n\n"

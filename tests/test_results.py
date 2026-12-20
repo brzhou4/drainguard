@@ -38,3 +38,9 @@ def test_worst_storm_is_found_for_each_metric(table):
 def test_wins_count_losses_too(table):
     assert results.wins(table, 25, "past_reports", "hit_rate") == (1, 2)
     assert results.wins(table, 25, "past_reports", "coverage") == (2, 2)
+
+
+def test_display_table_puts_both_metrics_in_one_cell_so_every_method_fits(table):
+    shown = results.display_table(table, 25)
+    assert shown.shape == (3, 2 + len(results.METHODS))
+    assert list(shown["DrainGuard"]) == ["20% / 10.0%", "60% / 4.0%", "40% / 7.0%"]
