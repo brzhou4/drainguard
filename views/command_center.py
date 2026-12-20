@@ -2,18 +2,14 @@
 import streamlit as st
 from streamlit_folium import st_folium
 
-from src.alerts import send_push
 from src.build_data import RefreshBusy, refresh
 from src.data import (DONE_STATUSES, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days, drains_with_status,
                       last_updated_text, load_results, load_volunteers, log_status, neighborhoods_geojson,
-                      round_start, setting, visible_on_maps)
+                      round_start, visible_on_maps)
 from src.results import COVERAGE_MEANING, HIT_MEANING
 from src.store import backend
 from src.maps import BASEMAPS, drain_map
 from src.weather import current_storm
-
-CITY_TOPIC = setting("CITY_TOPIC", "drainguard-city-demo")
-APP_URL = setting("APP_URL", "")
 
 drains = drains_with_status()
 
@@ -44,6 +40,10 @@ ol.dg-steps b{color:#EDEDED}
 .dg-bar{height:10px;border-radius:5px;background:#2E2E33;overflow:hidden;margin:4px 0 6px}
 .dg-bar span{display:block;height:100%;background:#4EA1F3;border-radius:5px}
 </style>""", unsafe_allow_html=True)
+
+if backend() != "supabase":
+    st.info("**Demo only.** Drain checks and volunteer data on this site are not saved. They reset when the app restarts.",
+            icon=":material/info:")
 
 # ---------- Storm alert (sits on top of the map) ----------
 LINE_LABEL = {  # outline + label color on a dark card (each label color is 4.5:1 or better on #1A1A1D)

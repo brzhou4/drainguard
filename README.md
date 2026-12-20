@@ -41,8 +41,8 @@ This is a ranking from past reports, not a trained prediction model. It does not
 ## App
 
 A 4-page Streamlit app:
-- **Command Center:** urgency list, map, and a storm alert sent through ntfy.sh.
-- **Volunteer:** share your location (or type an address or tap the map), see the closest priority drain on a map with walking directions, and a link to report sewer problems or flooding to SF 311. No sign-up. Look and report only, never during a storm.
+- **Command Center:** urgency list, map, and a summary of the National Weather Service forecast.
+- **Volunteer:** share your location (or type an address or tap the map), see the closest priority drain on a map with walking directions, and a link to report sewer problems or flooding to SF 311. No sign-up. Look and report only, never during a storm, and under-18s must bring an adult (the page asks before it gives directions).
 - **Evidence:** test results and limits.
 - **Flood Calculator:** where would a storm flood SF, given the drains and the hills?
   - Rain from today's weather (NWS observed + forecast), a past storm (NOAA record), or a storm you type in (inches, hours, shape).
@@ -74,10 +74,22 @@ Other flags: `--clog 30` (percent of drain capacity lost), `--runoff 0.85`, `--c
 2. Click **Create app**, choose this repo, branch `main`, main file `app.py`.
 3. Under **Advanced settings → Secrets**, paste:
    ```toml
-   CITY_TOPIC = "drainguard-city-<pick 6 random letters>"
-   APP_URL = "https://<your-app>.streamlit.app"
+   CITY_TOPIC = "<a long random name>"   # optional: turns storm alerts on
+   SUPABASE_URL = "<your project URL>"    # optional: keeps volunteer and drain-check data
+   SUPABASE_KEY = "<your service_role key>"
    ```
-4. Deploy. Files saved by the app (volunteers, drain status) reset when the app restarts.
+4. Deploy. Without Supabase, drain checks and volunteer data reset when the app restarts, and the Command Center and Volunteer pages say so. To keep them, create the tables with `docs/supabase_schema.sql`.
+
+### Storm alerts are public
+
+Alerts go through [ntfy.sh](https://ntfy.sh). **Anyone who knows a topic's name can read it and post to it**, including fake alerts. So:
+
+- The topic comes only from the `CITY_TOPIC` secret. There is no default, and alerts are off without it.
+- Use a long random name, don't share it publicly, and change it if it leaks.
+- Never put names, addresses or volunteer locations in an alert.
+- A real deployment should use an access-controlled topic or the city's own alert system.
+
+No page sends alerts. Send one by hand with `python -m src.alerts "Title" "Message"`.
 
 ### Files the analysis should write to `data/processed/`
 

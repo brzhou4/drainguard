@@ -104,3 +104,32 @@ def test_the_forecast_box_does_not_read_like_an_official_alert():
     text = text_of(open_page(PAGES[0]))
     assert "· SAN FRANCISCO" not in text and "ALL CLEAR" not in text
     assert "not an official alert" in text
+
+
+@pytest.mark.parametrize("page", PAGES[:2])
+def test_demo_only_banner_depends_on_supabase(page, monkeypatch):
+    monkeypatch.setattr(store, "backend", lambda: "csv")
+    assert any("Demo only" in e.value for e in open_page(page).info)
+
+
+def test_no_demo_banner_when_data_is_kept(monkeypatch):
+    import pandas as pd
+    monkeypatch.setattr(store, "backend", lambda: "supabase")
+    monkeypatch.setattr(store, "read", lambda table: pd.DataFrame(columns=store.TABLES[table]))
+    assert not any("Demo only" in e.value for e in open_page(PAGES[0]).info)
+
+
+def walk_links(at):
+    return [b for b in at.get("link_button") if "google.com/maps/dir" in b.proto.url]
+
+
+def test_walking_directions_need_the_age_answer_and_keep_the_safety_rules():
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.session_state["spot"] = (37.7625, -122.4155, "test")
+    at.run()
+    at.switch_page(PAGES[1]).run()
+    assert "Look and report only" in text_of(at) and "during a storm" in text_of(at)
+    assert not walk_links(at)
+    at.radio(key="age").set_value("age_minor").run()
+    assert walk_links(at)
+    assert "bring your adult" in text_of(at)

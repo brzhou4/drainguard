@@ -13,6 +13,12 @@ STRINGS = {
               "Reporte las coladeras tapadas al 311.",
         "zh": "**只看不动手，然后报告。** 暴雨时绝不清理排水口，也不要踩进积水。堵塞的排水口请报告给 311。",
     },
+    "demo_banner": {
+        "en": "**Demo only.** Drain checks and volunteer data on this site are not saved. They reset when the app restarts.",
+        "es": "**Solo demostración.** Las revisiones de coladeras y los datos de voluntarios de este sitio no se guardan. "
+              "Se borran cuando la aplicación se reinicia.",
+        "zh": "**仅供演示。** 本网站上的排水口检查和志愿者数据不会保存，应用重启后会清空。",
+    },
     "title": {"en": "Check a drain near you", "es": "Revise una coladera cerca de usted", "zh": "检查您附近的排水口"},
     "i_am": {"en": "I am", "es": "Soy", "zh": "我是"},
     "new_volunteer": {"en": "New volunteer", "es": "Voluntario nuevo", "zh": "新志愿者"},
