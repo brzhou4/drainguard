@@ -42,8 +42,8 @@ def sf311_description(drain):
     where = f", {hood}" if isinstance(hood, str) and hood.strip() else ""
     return (f"Blocked storm drain (catch basin) at {lat}, {lon}{where}. "
             f"Map: https://www.google.com/maps?q={lat},{lon} . "
-            f"Reported by a DrainGuard volunteer, drain ID {drain['asset_id']}. "
-            "This drain is on the flood-risk list; please clear it before the next storm.")
+            f"Found using DrainGuard, an independent student project. Drain ID {drain['asset_id']}. "
+            "Flooding was reported near this drain in past storms.")
 
 
 def sf311_location_label(drain):

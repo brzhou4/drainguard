@@ -5,7 +5,7 @@ from streamlit_folium import st_folium
 from src.build_data import RefreshBusy, refresh
 from src.data import (DONE_STATUSES, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days, drains_with_status,
                       last_updated_text, load_results, load_table, load_volunteers, log_status, neighborhoods_geojson,
-                      round_start, visible_on_maps)
+                      round_start, sf311_report_url, visible_on_maps)
 from src.results import COVERAGE_MEANING, HIT_MEANING, day
 from src.store import backend
 from src.maps import BASEMAPS, drain_map
@@ -128,11 +128,19 @@ with list_col:
             st.link_button("Open in Maps", f"https://www.google.com/maps?q={selected['lat']},{selected['lon']}",
                            icon=":material/directions:", use_container_width=True)
             for label, status, icon in [("Clear", "Checked - clear", ":material/check_circle:"),
-                                        ("Blocked", "Blocked - reported to 311", ":material/block:"),
+                                        ("Blocked", "Blocked", ":material/block:"),
                                         ("Can't reach", "Couldn't reach", ":material/do_not_disturb_on:")]:
                 if st.button(label, key=f"cc-{status}-{selected['asset_id']}", icon=icon, use_container_width=True):
                     log_status(selected["asset_id"], status, "City crew")
                     st.toast(f"Marked {selected['asset_id']} as {status}.", icon=":material/check_circle:")
+                    st.rerun()
+            if selected["status"] == "Blocked":  # the app never files a 311 report itself
+                st.caption("DrainGuard does not send this to the city. Report it to SF 311, then confirm here.")
+                st.link_button("Open the SF 311 form", sf311_report_url(selected), icon=":material/open_in_new:",
+                               use_container_width=True)
+                if st.button("I reported it to 311", key=f"cc-311-{selected['asset_id']}", icon=":material/task_alt:",
+                             use_container_width=True):
+                    log_status(selected["asset_id"], "Blocked - reported to 311", "City crew")
                     st.rerun()
             if st.button("Reset to Not checked", key=f"cc-reset-{selected['asset_id']}", use_container_width=True):
                 log_status(selected["asset_id"], "Not checked", "City crew")
@@ -184,7 +192,7 @@ We pick the {len(drains)} that together sit closest to the most past flooding, u
 <ol class="dg-steps">
 <li><b>Rank.</b> Drains near spots that flooded in past storms rise to the top.</li>
 <li><b>Check.</b> Crews and volunteers visit the closest Urgent drains and tap Clear, Blocked or Can't reach.</li>
-<li><b>Report.</b> Blocked drains go to SF 311 so the city can clear them before the rain.</li>
+<li><b>Report.</b> Report blocked drains to SF 311 so the city can clear them before the rain. DrainGuard does not send reports for you.</li>
 </ol>
 <p class="dg-label">Does it work?</p>
 <p class="dg-muted">We picked 25 drains using only data from before the Nov 18, 2026 storm, then checked them against that day's reports.

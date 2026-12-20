@@ -148,3 +148,21 @@ def test_pages_say_the_live_list_is_newer_than_the_tested_one(page):
     text = text_of(open_page(page))
     assert "Today's list also learns from" in text
     assert "same picks" not in text
+
+
+def test_blocked_is_recorded_as_reported_only_after_someone_confirms_it(monkeypatch):
+    import streamlit as st
+    from types import SimpleNamespace as NS
+    real = st.dataframe
+    monkeypatch.setattr(st, "dataframe", lambda *a, **k: (real(*a, **k), NS(selection=NS(rows=[0])))[1])  # first row picked
+    last = lambda: store.read("drain_status")["status"].iloc[-1]
+    button = lambda at, label: next(b for b in at.button if b.label == label)
+
+    at = open_page(PAGES[0])
+    assert not [b for b in at.button if b.label == "I reported it to 311"]
+    button(at, "Blocked").click().run()
+    assert last() == "Blocked"
+    assert any("mobile311.sfgov.org" in b.proto.url for b in at.get("link_button"))
+    button(at, "I reported it to 311").click().run()
+    assert last() == "Blocked - reported to 311"
+    assert not [b for b in at.button if b.label == "I reported it to 311"]
