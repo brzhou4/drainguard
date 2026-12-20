@@ -4,14 +4,18 @@ import socket
 import pandas as pd
 import pytest
 
-from src import build_data, data, live
+from src import backtest, build_data, data, live
+from tests.conftest import zone_around
 
 
 @pytest.fixture
 def processed(tmp_path, monkeypatch, city):
     monkeypatch.setattr(data, "PROCESSED", tmp_path)
     monkeypatch.setattr(live, "TEST_START", pd.Timestamp("2022-03-12"))  # the last storm in the small test city
-    build_data.write_outputs(*city, downloaded="2026-12-20", out_dir=tmp_path)
+    # K = 2 and 25 random draws: the test city has 30 drains, 3 of them in the zone
+    monkeypatch.setattr(backtest, "run_all", lambda r, i, z: pd.concat(
+        [backtest.run_storm(r, i, "2022-03-12", ks=(2,), draws=25, in_zone=z).assign(k=25)]))
+    build_data.write_outputs(*city, zone_around([1]), downloaded="2026-12-20", out_dir=tmp_path)
     return tmp_path
 
 

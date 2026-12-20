@@ -1,7 +1,8 @@
 """Turn the backtest into the numbers and sentences the app shows, so no result is typed in by hand."""
 import pandas as pd
 
-METHODS = {"drainguard": "DrainGuard", "random": "Random drains", "past_reports": "Most past reports"}
+METHODS = {"drainguard": "DrainGuard", "random": "Random drains", "past_reports": "Most past reports",
+           "flood_zone": "City flood zone, most past reports", "flood_zone_random": "City flood zone, random drains"}
 METRICS = {"hit_rate": "hit rate", "coverage": "coverage"}
 HIT_MEANING = "the share of the drains we picked that had a flood or clogged-drain report within 100 m that day"
 COVERAGE_MEANING = "the share of all that day's reports that were within 100 m of a drain we picked"

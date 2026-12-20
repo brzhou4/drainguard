@@ -79,3 +79,9 @@ def test_evidence_shows_every_storm_the_average_and_the_worst():
     assert len(shown) == 8  # 7 storms + average
     assert "Average" in str(shown.iloc[-1].iloc[0])
     assert "Worst storm" in text_of(at) and "Dec 11, 2014" in text_of(at)
+
+
+def test_evidence_compares_with_the_city_flood_zone():
+    at = open_page(PAGES[2])
+    assert any("City flood zone" in c for c in at.dataframe[0].value.columns)
+    assert "100-Year Storm Flood Risk Zone" in text_of(at)

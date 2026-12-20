@@ -34,12 +34,19 @@ st.markdown(
     f"- **Worst storm for hit rate:** {day(low_hit['storm_date'])}, {low_hit['drainguard_hit_rate']:.0%}.\n"
     f"- **Worst storm for coverage:** {day(low_cov['storm_date'])}, {low_cov['drainguard_coverage']:.1%}.")
 
-st.subheader("Where a simpler method does better")
-hit_w, cov_w = wins(tests, k, "past_reports", "hit_rate"), wins(tests, k, "past_reports", "coverage")
+st.subheader("Where simpler methods do better")
+hit_w, cov_w, zone_hit, zone_cov, alone_hit, alone_cov = (
+    wins(tests, k, m, x) for m in ("past_reports", "flood_zone", "flood_zone_random") for x in ("hit_rate", "coverage"))
 st.markdown(
     f"**Most past reports** picks the {k} drains with the most past incidents within 100 m. DrainGuard beat it on hit rate "
     f"in {hit_w[0]} of {hit_w[1]} storms, and on coverage in {cov_w[0]} of {cov_w[1]}.\n\n"
-    "Those drains often sit on the same few corners, so one flooded corner can make most of them a \"hit\" while the rest of "
+    f"**City flood zone** picks only drains inside SFPUC's 100-Year Storm Flood Risk Zone ({s['drains_in_flood_zone']:,} of "
+    f"{s['drains']:,} mapped drains). Ranked by past reports, DrainGuard beat it on hit rate in {zone_hit[0]} of {zone_hit[1]} "
+    f"storms and on coverage in {zone_cov[0]} of {zone_cov[1]}. With random drains from the zone, DrainGuard won "
+    f"{alone_hit[0]} of {alone_hit[1]} on hit rate and {alone_cov[0]} of {alone_cov[1]} on coverage.\n\n"
+    "We treat the ranked version as the main comparison: the map has no ranking of its own, so we give it the same report "
+    "history DrainGuard uses. The zone map is from July 2022, so for earlier storms it has the benefit of hindsight.\n\n"
+    "Drains ranked only by past reports often sit on the same few corners, so one flooded corner can make most of them a \"hit\" while the rest of "
     "the city goes unchecked. DrainGuard spreads its picks out, which lowers its hit rate and raises its coverage.")
 
 for title, fname in [("Checks", "checks.md"), ("Limits", "limits.md")]:

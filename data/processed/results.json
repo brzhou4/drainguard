@@ -11,5 +11,6 @@
   "train_last_date": "2026-11-16",
   "test_incidents": 751,
   "reports_downloaded": 33714,
-  "drains": 23900
+  "drains": 23900,
+  "drains_in_flood_zone": 1187
 }

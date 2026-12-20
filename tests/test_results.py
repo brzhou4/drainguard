@@ -9,7 +9,8 @@ from src import results
 def table():
     def row(date, k, dg, rand, past):
         r = {"storm_date": date, "k": k, "test_incidents": 10}
-        for name, (h, c) in {"drainguard": dg, "random": rand, "past_reports": past}.items():
+        for name, (h, c) in {"drainguard": dg, "random": rand, "past_reports": past, "flood_zone": past,
+                               "flood_zone_random": rand}.items():
             r[f"{name}_hit_rate"], r[f"{name}_coverage"] = h, c
         return r
     return pd.DataFrame([row("2020-01-01", 25, (0.2, 0.10), (0.1, 0.01), (0.9, 0.02)),

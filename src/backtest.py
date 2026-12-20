@@ -6,6 +6,10 @@
 Two numbers for every way of picking K drains:
 - hit rate: the share of the K drains with at least one report within 100 m that day
 - coverage: the share of that day's incidents within 100 m of at least one of the K drains
+
+Baselines: random drains; the drains with the most past incidents; and drains inside SFPUC's 100-year flood zone.
+The flood-zone baseline ranks the zone's drains by past incidents, because that gives it the same history DrainGuard
+gets. The map has no ranking of its own, so random drains inside the zone (the map alone) are scored too.
 `python -m src.build_data` saves the table to data/processed/backtest.csv.
 """
 import argparse
@@ -52,8 +56,9 @@ def biggest_storms(reports, n=N_STORMS, skip=()):
     return list(days.sort_values(["all", "flood"], ascending=False).index[:n])
 
 
-def run_storm(reports, inlets, test_date, ks=KS, draws=N_DRAWS, seed=0):
-    """One row per K: DrainGuard and each baseline, scored on test_date."""
+def run_storm(reports, inlets, test_date, ks=KS, draws=N_DRAWS, seed=0, in_zone=None):
+    """One row per K: DrainGuard and each baseline, scored on test_date.
+    in_zone: True/False per drain (src/zone.py); leaves out the flood-zone baselines if not given."""
     test_date = pd.Timestamp(test_date)
     train, test = split(reports, test_date)
     if train.empty or test.empty:
@@ -80,32 +85,39 @@ def run_storm(reports, inlets, test_date, ks=KS, draws=N_DRAWS, seed=0):
         return {k: np.mean([score(d[:k]) for d in draw], axis=0) for k in ks}
 
     rand = random_mean(np.arange(len(inlets)))
+    if in_zone is not None:
+        if in_zone.sum() < max(ks):
+            raise ValueError(f"only {in_zone.sum()} drains are in the flood zone; {max(ks)} are needed")
+        zone_by_past, zone_rand = by_past[in_zone[by_past]], random_mean(np.flatnonzero(in_zone))
     out = []
     for k in ks:
         row = {"storm_date": f"{test_date:%Y-%m-%d}", "k": k}
-        for name, (hit, cover) in {"drainguard": score(picks[:k]), "random": rand[k],
-                                   "past_reports": score(by_past[:k])}.items():
+        scores = {"drainguard": score(picks[:k]), "random": rand[k], "past_reports": score(by_past[:k])}
+        if in_zone is not None:
+            scores |= {"flood_zone": score(zone_by_past[:k]), "flood_zone_random": zone_rand[k]}
+        for name, (hit, cover) in scores.items():
             row[f"{name}_hit_rate"], row[f"{name}_coverage"] = round(float(hit), 4), round(float(cover), 4)
         out.append({**row, "test_incidents": len(test), "train_incidents": len(train)})
     return pd.DataFrame(out)
 
 
-def run_all(reports, inlets, draws=N_DRAWS):
+def run_all(reports, inlets, in_zone, draws=N_DRAWS):
     """The biggest past storms plus Nov 18, 2026, oldest first."""
     main = live.TEST_START
     first = min(live.to_incidents(reports)[1])  # nothing earlier to learn from, so it can't be tested
     dates = sorted(biggest_storms(reports, skip=[main, first]) + [main])
-    return pd.concat([run_storm(reports, inlets, d, draws=draws) for d in dates], ignore_index=True)
+    return pd.concat([run_storm(reports, inlets, d, draws=draws, in_zone=in_zone) for d in dates], ignore_index=True)
 
 
 if __name__ == "__main__":
-    from src import build_data
+    from src import build_data, zone
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--date", help="test one storm day, YYYY-MM-DD")
     args = ap.parse_args()
     if not (build_data.RAW / "snapshot.json").exists():
         build_data.save_raw(*build_data.download())
-    reports, inlets, downloaded = build_data.load_raw()
-    print(f"311 reports and drains downloaded {downloaded}")
-    table = run_storm(reports, inlets, args.date) if args.date else run_all(reports, inlets)
+    reports, inlets, flood_zone, downloaded = build_data.load_raw()
+    in_zone = zone.inside(flood_zone, inlets["lat"], inlets["lon"])
+    print(f"311 reports, drains and flood zone downloaded {downloaded}")
+    table = run_storm(reports, inlets, args.date, in_zone=in_zone) if args.date else run_all(reports, inlets, in_zone)
     print(table.to_string(index=False))

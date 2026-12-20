@@ -14,13 +14,13 @@ from datetime import datetime
 
 import pandas as pd
 
-from src import backtest, live
+from src import backtest, live, zone
 from src.data import PROCESSED, ROOT, TZ
 from src.results import METHODS, headline
 
 RAW = ROOT / "data" / "raw"
 OUTPUTS = ["drain_scores.csv", "all_drains.csv", "flood_risk_cells.csv", "nov18_incidents.csv",
-           "backtest.csv", "results_table.csv", "results.json"]  # results.json last: it carries the "last updated" stamp
+           "flood_zone.geojson", "backtest.csv", "results_table.csv", "results.json"]  # results.json last: it carries the "last updated" stamp
 REFRESH_EVERY_MIN = 60  # the Refresh button is public, so limit how often it can hit DataSF
 
 _lock = threading.Lock()
@@ -32,14 +32,15 @@ class RefreshBusy(Exception):
 
 
 def download():
-    """(reports, inlets, download date) from DataSF."""
-    return live.fetch_reports(), live.fetch_inlets(), datetime.now(TZ).strftime("%Y-%m-%d")
+    """(reports, inlets, flood zone, download date) from DataSF."""
+    return live.fetch_reports(), live.fetch_inlets(), zone.fetch(), datetime.now(TZ).strftime("%Y-%m-%d")
 
 
-def save_raw(reports, inlets, downloaded):
+def save_raw(reports, inlets, flood_zone, downloaded):
     RAW.mkdir(parents=True, exist_ok=True)
     reports.to_csv(RAW / "reports.csv", index=False)
     inlets.to_csv(RAW / "inlets.csv", index=False)
+    (RAW / "flood_zone.geojson").write_text(json.dumps(flood_zone))
     (RAW / "snapshot.json").write_text(json.dumps({"downloaded": downloaded}))
 
 
@@ -47,7 +48,8 @@ def load_raw():
     """The last download, exactly as it was used (so results can be reproduced)."""
     reports = pd.read_csv(RAW / "reports.csv", dtype={"service_request_id": str}, parse_dates=["date"])
     inlets = pd.read_csv(RAW / "inlets.csv", dtype={"asset_id": str})
-    return reports, inlets, json.loads((RAW / "snapshot.json").read_text())["downloaded"]
+    flood_zone = json.loads((RAW / "flood_zone.geojson").read_text())
+    return reports, inlets, flood_zone, json.loads((RAW / "snapshot.json").read_text())["downloaded"]
 
 
 def results_table(rows):
@@ -59,12 +61,13 @@ def results_table(rows):
     return out
 
 
-def write_outputs(reports, inlets, downloaded, out_dir=PROCESSED):
+def write_outputs(reports, inlets, flood_zone, downloaded, out_dir=PROCESSED):
     """Run the pipeline, then swap all files in. Returns the results.json dict."""
     ranked = live.rank_drains(reports, inlets)
     if ranked.empty:
         raise ValueError("The pipeline ranked no drains; keeping the old files.")
-    tests = backtest.run_all(reports, inlets)
+    in_zone = zone.inside(flood_zone, inlets["lat"], inlets["lon"])
+    tests = backtest.run_all(reports, inlets, in_zone)
     nov18 = tests[tests["storm_date"] == f"{live.TEST_START:%Y-%m-%d}"]
     top = nov18[nov18["k"] == 25].iloc[0]
     inc, storm_days = live.to_incidents(reports)
@@ -74,7 +77,7 @@ def write_outputs(reports, inlets, downloaded, out_dir=PROCESSED):
             "data_last_updated": downloaded, "latest_report_date": f"{reports['date'].max():%Y-%m-%d}",
             "storm_days_used": sum(d < live.TEST_START for d in storm_days), "train_incidents": len(train),
             "train_last_date": f"{train['date'].max():%Y-%m-%d}", "test_incidents": int(top["test_incidents"]),
-            "reports_downloaded": len(reports), "drains": len(inlets)}
+            "reports_downloaded": len(reports), "drains": len(inlets), "drains_in_flood_zone": int(in_zone.sum())}
     info = {"headline": headline(info), **info}
 
     frames = {"drain_scores.csv": ranked, "all_drains.csv": inlets[["asset_id", "lat", "lon"]].round(6),
@@ -83,6 +86,7 @@ def write_outputs(reports, inlets, downloaded, out_dir=PROCESSED):
               "backtest.csv": tests, "results_table.csv": results_table(nov18)}
     out_dir.mkdir(parents=True, exist_ok=True)
     texts = {name: df.to_csv(index=False) for name, df in frames.items()}
+    texts["flood_zone.geojson"] = json.dumps(flood_zone)
     texts["results.json"] = json.dumps(info, indent=2) + "\n"
     for name in OUTPUTS:
         (out_dir / f".{name}.tmp").write_text(texts[name])
@@ -93,11 +97,11 @@ def write_outputs(reports, inlets, downloaded, out_dir=PROCESSED):
 
 def build(offline=False, out_dir=PROCESSED):
     if offline:
-        reports, inlets, downloaded = load_raw()
+        raw = load_raw()
     else:
-        reports, inlets, downloaded = download()
-        save_raw(reports, inlets, downloaded)
-    return write_outputs(reports, inlets, downloaded, out_dir)
+        raw = download()
+        save_raw(*raw)
+    return write_outputs(*raw, out_dir=out_dir)
 
 
 def refresh():

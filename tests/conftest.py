@@ -33,3 +33,14 @@ def city():
     inlets = pd.DataFrame([{"asset_id": f"CB-{i}-{j}", "drain_type": "Catch Basin", "neighborhood": f"Hood {i}",
                             "lat": site(i)[0] + j * 0.0001, "lon": site(i)[1]} for i in range(10) for j in range(3)])
     return reports, inlets
+
+
+def zone_around(sites, half=0.001):
+    """A flood-zone GeoJSON with one square around each site."""
+    polys = []
+    for s in sites:
+        la, lo = site(s)
+        polys.append([[[lo - half, la - half], [lo + half, la - half], [lo + half, la + half], [lo - half, la + half],
+                       [lo - half, la - half]]])
+    return {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {},
+                                                       "geometry": {"type": "MultiPolygon", "coordinates": polys}}]}
