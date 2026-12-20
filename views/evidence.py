@@ -1,34 +1,25 @@
 """Evidence: does the prediction actually work? (for judges)"""
-import pandas as pd
 import streamlit as st
 
-import json
-
-from src.data import PROCESSED, RESULTS_CSV, RESULTS_JSON, data_source
+from src.data import PROCESSED, last_updated_text, load_results, load_table
 
 st.title("Does it work?")
 st.write("We picked drains using only data from **before Nov 18, 2026**, then checked them against the "
          "flood reports from the Nov 18 storm, which the model never saw.")
 
-if data_source() == "live" and RESULTS_JSON.exists():
-    s = json.loads(RESULTS_JSON.read_text())
-    st.caption(f"Live run: {s.get('reports_downloaded', 0):,} flood / clogged-drain reports and {s.get('drains', 0):,} drains "
-               f"downloaded from DataSF. Trained on {s.get('train_incidents', 0):,} incidents from "
-               f"{s.get('storm_days_used', 0)} storm days (last training day {s.get('train_last_date', '?')}); "
-               f"tested on {s.get('test_incidents', 0):,} incidents from Nov 18-19, 2026.")
+s = load_results()
+st.caption(f"{last_updated_text()}. {s['reports_downloaded']:,} flood / clogged-drain reports and {s['drains']:,} drains "
+           f"from DataSF. Trained on {s['train_incidents']:,} incidents from "
+           f"{s['storm_days_used']} storm days (last training day {s['train_last_date']}); "
+           f"tested on {s['test_incidents']:,} incidents from Nov 18-19, 2026.")
 
 st.subheader("Results: how many of our drains were real Nov 18 flood spots?")
 st.write("Hit rate = the share of our top drains that had a real flood report within 100 m on Nov 18.")
-if RESULTS_CSV.exists():
-    res = pd.read_csv(RESULTS_CSV)
-    keep = {"K drains": "Top drains checked",
-            "Hit rate: DrainGuard drains at a Nov 18 flood spot": "DrainGuard hit rate",
-            "Hit rate: random drains": "Random drains hit rate"}
-    cols = [c for c in keep if c in res.columns]
-    st.dataframe(res[cols].rename(columns=keep), hide_index=True, use_container_width=True)
-else:
-    st.info("Analysis results pending. The notebook writes data/processed/results_table.csv "
-            "(method × K = 25, 50, 100, 250).")
+res = load_table("results_table.csv")
+keep = {"K drains": "Top drains checked",
+        "Hit rate: DrainGuard drains at a Nov 18 flood spot": "DrainGuard hit rate",
+        "Hit rate: random drains": "Random drains hit rate"}
+st.dataframe(res[list(keep)].rename(columns=keep), hide_index=True, use_container_width=True)
 
 for title, fname in [("Checks", "checks.md"), ("Limits", "limits.md")]:
     st.subheader(title)

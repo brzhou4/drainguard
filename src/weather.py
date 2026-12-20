@@ -1,4 +1,7 @@
 """Real San Francisco forecast from the National Weather Service (api.weather.gov, free, no key)."""
+import threading
+import time
+
 import requests
 
 SF_POINT = "37.7749,-122.4194"
@@ -39,17 +42,47 @@ def storm_status(periods, hours=72, pop_threshold=50):
             "detail": f"{periods[0]['name']}: {periods[0]['short']}. Good time to check drains."}
 
 
+FRESH_S, RETRY_S = 1800, 60   # keep a forecast 30 min; after a failure, try again in a minute
+LOADING = {"level": "loading", "headline": "Checking the forecast...",
+           "detail": "Asking the National Weather Service for the latest San Francisco forecast."}
+_lock = threading.Lock()
+_state = {}
+
+
+def reset():
+    """Forget the saved forecast."""
+    global _state
+    with _lock:
+        _state = {"periods": None, "at": 0.0, "busy": False}
+
+
+reset()
+
+
+def _fetch(state):
+    periods = get_forecast()
+    with _lock:
+        state.update(periods=periods, at=time.time(), busy=False)
+
+
+def forecast():
+    """The last forecast, without waiting for the network: None until the first answer arrives.
+    When it is out of date, a background thread gets a new one."""
+    with _lock:
+        s = _state
+        age = time.time() - s["at"]
+        if not s["busy"] and (s["periods"] is None or age > (FRESH_S if s["periods"] else RETRY_S)):
+            s["busy"] = True
+            threading.Thread(target=_fetch, args=(s,), daemon=True).start()
+        return s["periods"]
+
+
 def current_storm():
-    """Storm status for the app, cached 30 min. Setting STORM_OVERRIDE=storm|watch|clear forces a level (demos)."""
-    import streamlit as st
-
+    """Storm status for the app. Never blocks: level is "loading" until the first forecast arrives.
+    Setting STORM_OVERRIDE=storm|watch|clear forces a level (demos)."""
     from src.data import setting
-
-    @st.cache_data(ttl=1800, show_spinner=False)
-    def _forecast():
-        return get_forecast()
-
-    s = storm_status(_forecast())
+    periods = forecast()
+    s = dict(LOADING) if periods is None else storm_status(periods)
     force = setting("STORM_OVERRIDE", "").strip().lower()
     if force in ("storm", "watch", "clear"):
         s = {**s, "level": force, "headline": f"{s['headline']} (demo override: {force})"}

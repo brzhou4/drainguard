@@ -4,6 +4,8 @@ Run locally:  streamlit run app.py --server.address 0.0.0.0
 """
 import streamlit as st
 
+from src.data import data_problem, last_updated_text
+
 st.set_page_config(page_title="DrainGuard", page_icon=":material/water_drop:", layout="wide")
 
 st.markdown("""<style>
@@ -31,4 +33,11 @@ pages = [
 ]
 
 # Top navigation (like electionmapsf.com) so the map gets the full width.
-st.navigation(pages, position="top").run()
+page = st.navigation(pages, position="top")
+problem = None if page.title == "Flood Calculator" else data_problem()  # the calculator has its own data files
+if problem:
+    st.error(f"**Data not available.** {problem}. Run `python -m src.build_data` to create it.", icon=":material/error:")
+else:
+    page.run()
+
+st.caption(last_updated_text())

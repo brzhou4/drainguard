@@ -1,0 +1,64 @@
+"""Run the real pages with Streamlit's test harness, with the network blocked."""
+import socket
+import time
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from src import data, store, weather
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = ["views/command_center.py", "views/volunteer.py", "views/evidence.py", "views/flood_calculator.py"]
+DATA_PAGES = PAGES[:3]
+MARKER = dict(zip(PAGES, ["Drains to check", "Check a drain near you", "Does it work?", "Flood Calculator"]))  # proves the page opened
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch, tmp_path):
+    def refuse(*a, **k):
+        raise OSError("network blocked in tests")
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+    monkeypatch.setattr(store, "PROCESSED", tmp_path)  # volunteer data never touches the repo
+    weather.reset()
+
+
+def open_page(page):
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.run()
+    if page != PAGES[0]:
+        at.switch_page(page).run()
+    return at
+
+
+def text_of(at):
+    parts = [getattr(e, "value", "") for kind in ("markdown", "caption", "title", "subheader", "warning", "error", "info")
+             for e in getattr(at, kind)]
+    return "\n".join(str(p) for p in parts)
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_page_runs_offline_with_the_data_stamp(page):
+    at = open_page(page)
+    assert not at.exception
+    assert data.last_updated_text() in text_of(at)
+    assert MARKER[page] in text_of(at)
+    assert "FAKE" not in text_of(at)
+
+
+@pytest.mark.parametrize("page", DATA_PAGES)
+def test_missing_data_shows_a_clear_error(page, monkeypatch, tmp_path):
+    monkeypatch.setattr(data, "PROCESSED", tmp_path / "empty")
+    at = open_page(page)
+    assert not at.exception
+    assert any("Data not available" in e.value for e in at.error)
+    assert not at.dataframe
+
+
+def test_slow_forecast_does_not_block_the_page(monkeypatch):
+    monkeypatch.setattr(weather, "get_forecast", lambda: time.sleep(5) or [])
+    t = time.time()
+    storm = weather.current_storm()
+    assert time.time() - t < 1
+    assert storm["level"] == "loading"

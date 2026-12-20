@@ -1,6 +1,6 @@
-"""Rank SF storm drains from real public data (runs on app start, cached).
+"""Rank SF storm drains from real public data. Run offline by src/build_data.py, never at page load.
 
-Method (history + greedy coverage, a baseline until the full model is ready):
+Method (past incidents + greedy coverage):
 1. Download every 311 flood / clogged-drain report and every mapped storm drain.
 2. Storm day = a day with >= 25 flood reports citywide. Keep reports on storm days.
 3. Merge reports on the same day within ~30 m into one incident (duplicate removal).
@@ -225,10 +225,8 @@ def flood_risk_cells(reports, inlets, ranked):
     return cells
 
 
-def run():
-    """Download everything and rank. Returns (ranked, all_inlets, results, summary, test_incidents, cells)."""
-    reports = fetch_reports()
-    inlets = fetch_inlets()
+def analyze(reports, inlets):
+    """Rank and test. Returns (ranked, all_inlets, results, summary, test_incidents, cells)."""
     ranked, results, summary, test = rank_drains(reports, inlets)
     cells = flood_risk_cells(reports, inlets, ranked)
     return ranked, inlets[["asset_id", "lat", "lon"]], results, summary, test[["lat", "lon"]], cells

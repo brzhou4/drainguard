@@ -97,7 +97,7 @@ src/flood/             # flood calculator: terrain, drains, weather_input, frequ
 tests/                 # pytest tests (python -m pytest -q)
 notebooks/             # analysis notebook
 data/raw/              # downloaded datasets (not committed if large)
-data/processed/        # drain_scores.csv etc. (current file is FAKE starter data)
+data/processed/        # drain_scores.csv etc. built by python -m src.build_data
 docs/                  # build plan + app plan, flood_calculator.md
 ```
 

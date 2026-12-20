@@ -1,15 +1,13 @@
 """Command Center: the city crew lead's view (laptop)."""
-import json
-
 import streamlit as st
 from streamlit_folium import st_folium
 
 from src.alerts import send_push
-from src.data import (DONE_STATUSES, RESULTS_JSON, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days,
-                      data_source, drains_with_status, load_volunteers, log_status, neighborhoods_geojson, now_str,
-                      open_for_volunteers, round_start, setting, start_new_round, visible_on_maps)
+from src.build_data import RefreshBusy, refresh
+from src.data import (DONE_STATUSES, STATUSES, TIERS, all_drains, check_cutoff, check_ttl_days, drains_with_status,
+                      last_updated_text, load_results, load_volunteers, log_status, neighborhoods_geojson,
+                      round_start, setting, visible_on_maps)
 from src.store import backend
-from src.geo import nearest_drains
 from src.maps import BASEMAPS, drain_map
 from src.weather import current_storm
 
@@ -42,37 +40,41 @@ ol.dg-steps b{color:#EDEDED}
 </style>""", unsafe_allow_html=True)
 
 # ---------- Storm alert (sits on top of the map) ----------
-storm = current_storm()  # NWS forecast for the banner (STORM_OVERRIDE can force it for demos)
-LINE, LABEL = {  # outline + label color on a dark card (each label color is 4.5:1 or better on #1A1A1D)
+LINE_LABEL = {  # outline + label color on a dark card (each label color is 4.5:1 or better on #1A1A1D)
     "storm": ("#A78BFA", "STORM ALERT"),
     "watch": ("#FB923C", "RAIN WATCH"),
     "clear": ("#4ADE80", "ALL CLEAR"),
     "unknown": ("#A1A1AA", "FORECAST"),
-}[storm["level"]]
+    "loading": ("#A1A1AA", "FORECAST"),
+}
 unchecked = int(((drains["tier"] == "Urgent") & ~drains["status"].isin(DONE_STATUSES)).sum())
-action = (f"{unchecked} Urgent drains still need checking before the rain." if storm["level"] in ("storm", "watch")
-          else f"{unchecked} Urgent drains not yet checked.")
-alert_html = f"""<div role="status" style="background:#1A1A1D;color:#FFFFFF;border:2px solid {LINE};border-radius:12px;padding:12px 16px;margin:0 0 10px">
+waiting = current_storm()["level"] == "loading"
+
+
+@st.fragment(run_every=2 if waiting else None)  # the page never waits for the forecast; this box fills in later
+def storm_alert():
+    storm = current_storm()  # NWS forecast (STORM_OVERRIDE can force it for demos)
+    if waiting and storm["level"] != "loading":
+        st.rerun()  # full rerun once, which also stops the 2-second polling
+    line, label = LINE_LABEL[storm["level"]]
+    action = (f"{unchecked} Urgent drains still need checking before the rain." if storm["level"] in ("storm", "watch")
+              else f"{unchecked} Urgent drains not yet checked.")
+    st.markdown(f"""<div role="status" style="background:#1A1A1D;color:#FFFFFF;border:2px solid {line};border-radius:12px;padding:12px 16px;margin:0 0 10px">
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px">
-    <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:{LINE}">{LABEL} · SAN FRANCISCO</span>
+    <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:{line}">{label} · SAN FRANCISCO</span>
     <span class="dg-alert-head" style="font-size:21px;font-weight:600">{storm['headline']}</span>
     <span style="font-size:15px;font-weight:600">{action}</span>
   </div>
   <details style="margin-top:4px;font-size:13px;color:#A1A1AA"><summary style="cursor:pointer">Forecast details</summary>
   {storm['detail']}<br>Source: National Weather Service forecast, updated every 30 min.</details>
-</div>"""
+</div>""", unsafe_allow_html=True)
+
 
 # ---------- Shared numbers ----------
 urgent = drains[drains["tier"] == "Urgent"]
 checked_urgent = int(urgent["status"].isin(DONE_STATUSES).sum())
-result_text, summary = "pending", None
-if RESULTS_JSON.exists():
-    try:
-        summary = json.loads(RESULTS_JSON.read_text())
-        result_text = summary.get("headline", "pending")
-    except Exception:
-        pass
-source = data_source()
+summary = load_results()
+result_text = summary["headline"]
 
 stats_col, center_col, list_col = st.columns([1.0, 2.75, 1.3], gap="medium")
 
@@ -132,15 +134,12 @@ with list_col:
 
 # ---------- Center: storm alert on top of the map (the main feature) ----------
 with center_col:
-    st.markdown(alert_html, unsafe_allow_html=True)
-    if source == "fake":
-        st.warning("Could not download live city data, so these drains are FAKE placeholders. Reload to retry.",
-                   icon=":material/warning:")
+    storm_alert()
     with st.container(horizontal=True, vertical_alignment="center", gap="small"):
         basemap = st.segmented_control(
             "Map style", list(BASEMAPS), default="Dark", key="basemap", label_visibility="collapsed",
             help="Topographic and terrain views show hills and low spots: water flows downhill to the low drains.") or "Dark"
-        if st.button("Refresh", icon=":material/refresh:", help="Reload statuses and redraw the map"):
+        if st.button("Redraw map", icon=":material/refresh:", help="Reload statuses and redraw the map"):
             st.rerun()
     with st.container(horizontal=True, gap="medium"):
         show_hoods = st.toggle("Neighborhoods", value=True, help="Neighborhood names and outlines; hover to highlight an area")
@@ -165,7 +164,7 @@ with center_col:
 
 # ---------- Left: what DrainGuard is (intro), then the live numbers ----------
 with stats_col:
-    n_drains = f"{summary['drains']:,}" if summary else "about 24,000"
+    n_drains = f"{summary['drains']:,}"
     st.markdown(f"""<p class="dg-panel-title dg-brand">DrainGuard</p>
 <p class="dg-lede">Before a storm, DrainGuard shows San Francisco which storm drains to check first.</p>
 <p class="dg-muted">The city has {n_drains} storm drains and crews can only check a few before the rain.
@@ -193,9 +192,19 @@ of our 25 Urgent drains turned out to be at a real flood spot, versus about 19% 
     st.download_button("Crew route sheet (CSV)", view.to_csv(index=False).encode(),
                        "drainguard_route_sheet.csv", "text/csv", icon=":material/download:", use_container_width=True)
     with st.expander("About this data", icon=":material/info:"):
-        if source == "live" and summary:
-            st.caption(f"Ranked from real SF data: {summary['reports_downloaded']:,} flood reports, {summary['drains']:,} drains, "
-                       f"{summary['storm_days_used']} past storm days (data before Nov 18 only). Loaded {now_str()}.")
+        st.caption(f"Ranked from real SF data: {summary['reports_downloaded']:,} flood reports, {summary['drains']:,} drains, "
+                   f"{summary['storm_days_used']} past storm days (data before Nov 18 only). {last_updated_text()}.")
+        if st.button("Refresh data", icon=":material/cloud_download:", use_container_width=True,
+                     help="Download the latest 311 reports and drains from DataSF and rebuild the ranking. "
+                          "Lasts until the app restarts; run python -m src.build_data and commit to keep it."):
+            try:
+                with st.spinner("Downloading from DataSF and re-ranking..."):
+                    refresh()
+                st.rerun()
+            except RefreshBusy as e:
+                st.info(str(e))
+            except Exception as e:
+                st.error(f"Refresh failed, so the saved data is still in use. ({type(e).__name__})")
         rs = round_start()
         st.caption(f"Checks count for {check_ttl_days()} days"
                    + (f" or since the round started {rs:%b %d %H:%M}" if rs is not None else "")
