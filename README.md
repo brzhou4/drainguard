@@ -1,6 +1,6 @@
 # DrainGuard
 
-**Predicting which San Francisco storm drains to check first before the next storm.**
+**Which San Francisco storm drains to check first before the next storm, ranked from past 311 flood reports.**
 
 Built at Acalanes Data Fest (Nov 21, 2026, BRIDGEGOOD, Oakland).
 
@@ -29,11 +29,12 @@ Note: the 311 flood label changed in June 2024 (`Sewer Issues` / `Flooding` → 
 
 ## Method
 
-1. Clean the flood reports, keep storm days only, and merge duplicates into incidents.
-2. Build a 100 m grid with features from before the test date.
-3. Train a logistic regression to estimate each cell's flood risk.
-4. Use greedy maximum coverage to pick the top-K drains.
-5. Test on the Nov 18 storm against baselines: random drains, the official flood map, and past-history only.
+1. Take 311 flood and clogged-drain reports. Keep storm days only (25 or more reports citywide) and merge same-day reports within about 30 m into one incident.
+2. Keep only incidents from before the test date. The code stops if any later incident gets in.
+3. Pick drains by greedy maximum coverage: each pick is the drain within 100 m of the most past incidents that earlier picks don't already cover.
+4. Score the picks on past storms against random drains, the drains with the most past reports, and SFPUC's 100-year flood zone.
+
+This is a ranking from past reports, not a trained prediction model. It does not use rain, elevation, pipes or drain condition.
 
 ## App
 

@@ -1,7 +1,7 @@
 """Evidence: does the prediction actually work? Both metrics, every storm tested, weak results included."""
 import streamlit as st
 
-from src.data import PROCESSED, last_updated_text, load_results, load_table
+from src.data import last_updated_text, load_results, load_table
 from src.results import COVERAGE_MEANING, HIT_MEANING, averages, day, display_table, wins, worst
 
 s = load_results()
@@ -49,29 +49,28 @@ st.markdown(
     "Drains ranked only by past reports often sit on the same few corners, so one flooded corner can make most of them a \"hit\" while the rest of "
     "the city goes unchecked. DrainGuard spreads its picks out, which lowers its hit rate and raises its coverage.")
 
-for title, fname in [("Checks", "checks.md"), ("Limits", "limits.md")]:
-    st.subheader(title)
-    f = PROCESSED / fname
-    if f.exists():
-        st.markdown(f.read_text())
-    elif title == "Checks":
-        st.markdown("- Leakage check: no data from Nov 18 or later used in training\n"
-                    "- Duplicate reports merged vs. raw\n- Radius 50 / 100 / 150 m\n"
-                    "- 40 report texts read by hand\n- Reports per neighborhood vs. risk")
-    else:
-        st.markdown("- 311 reports are resident reports, not measured floods\n"
-                    "- The drain map is incomplete and has no clog or pipe data\n"
-                    "- Only seven storms tested, all from 2014 to 2026\n"
-                    "- \"Likely to need checking\" is not \"will clog\"; covering a report is not preventing a flood")
-
 st.subheader("Method")
-st.markdown("1. 311 flood + clogged-drain reports, storm days only, duplicates merged  \n"
-            "2. Storm day = 25+ flood reports citywide; same-day reports within 30 m merged into one incident  \n"
-            "3. Only incidents before Nov 18, 2026 are used to pick drains (leakage check in code)  \n"
-            "4. Greedy maximum coverage picks drains that cover the most past incidents within 100 m "
-            "(guaranteed ≥ 63% of the best possible coverage). Ranks 1-25 Urgent, 26-100 High, 101-250 Watch  \n"
-            "5. Tested on Nov 18-19 against random drains and against simply ranking by past report count  \n"
-            "*Next: the team's logistic-regression model adds terrain and the city flood zone.*")
+st.markdown(
+    "1. Take 311 flood and clogged-drain reports. Keep storm days only (25 or more reports citywide) and merge same-day "
+    "reports within about 30 m into one incident.\n"
+    "2. Keep only incidents from before the test date. The code stops if any later incident gets in.\n"
+    "3. Pick drains by **greedy maximum coverage**: each pick is the drain within 100 m of the most past incidents that "
+    "earlier picks don't already cover. Ranks 1-25 are Urgent, 26-100 High, 101-250 Watch.\n"
+    "4. Score the picks on the test date against random drains, the drains with the most past reports, and SFPUC's "
+    "100-year flood zone.\n\n"
+    "This is a ranking from past reports, not a trained prediction model. It does not use rain, elevation, pipes or drain "
+    "condition. The list in the app uses reports from before Nov 18, 2026 only, the same picks tested above.")
+
+st.subheader("Limits")
+st.markdown(
+    "- 311 reports come from residents. They are not measured floods, and some neighborhoods report more than others.\n"
+    "- A \"hit\" means a report within 100 m. It does not show that the drain was clogged or that checking it would have "
+    "prevented the flooding.\n"
+    "- Since June 2024, 311 has a separate clogged-drain category, and we count it. Earlier years have flooding reports only, "
+    "so counts before and after are not fully comparable.\n"
+    f"- Only {n} storms were tested, and we use today's drain map for all of them.\n"
+    "- The drain map is incomplete and has no clog or pipe data.\n"
+    "- It can only find places that were reported before. New problem spots are missed.")
 
 st.subheader("Data sources")
 st.markdown("- [SF 311 Cases](https://data.sf.gov/resource/vw6y-z8j6.json)\n"

@@ -86,7 +86,7 @@ stats_col, center_col, list_col = st.columns([1.0, 2.75, 1.3], gap="medium")
 # ---------- Right: filters + urgency list (like the race list) ----------
 with list_col:
     st.markdown('<p class="dg-panel-title">Drains to check</p>', unsafe_allow_html=True)
-    st.markdown('<p class="dg-muted">Ranked by how likely each is to need checking</p>', unsafe_allow_html=True)
+    st.markdown('<p class="dg-muted">Ranked to cover the most past flood spots</p>', unsafe_allow_html=True)
     tier_pick = st.pills("Tier", TIERS, selection_mode="multi", default=["Urgent", "High"], key="f_tier")
     hoods = ["All neighborhoods"] + sorted(drains["neighborhood"].dropna().unique())
     hood_pick = st.selectbox("Neighborhood", hoods, key="f_hood")
@@ -173,7 +173,7 @@ with stats_col:
     st.markdown(f"""<p class="dg-panel-title dg-brand">DrainGuard</p>
 <p class="dg-lede">Before a storm, DrainGuard shows San Francisco which storm drains to check first.</p>
 <p class="dg-muted">The city has {n_drains} storm drains and crews can only check a few before the rain.
-We rank every one by how likely it is to need checking, using years of 311 flood reports and the city's drain map.</p>
+We pick the {len(drains)} that together sit closest to the most past flooding, using years of 311 reports and the city's drain map.</p>
 <p class="dg-label">How it works</p>
 <ol class="dg-steps">
 <li><b>Rank.</b> Drains near spots that flooded in past storms rise to the top.</li>
